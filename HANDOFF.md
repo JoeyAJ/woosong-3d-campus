@@ -2,7 +2,7 @@
 
 Project: WOOSONG_3D_CAMPUS
 Task: v1.8 — holiday moods, fixed routes from bus terminal and Daejeon Station, phone layout
-Status: PR_OPEN_PENDING_OWNER_APPROVAL
+Status: LIVE_PENDING_OWNER_ACCEPTANCE
 PreparedAt: 2026-12-03T15:45:00+09:00
 Last Developer: Claude (claude.ai session)
 Executed by: Claude
@@ -11,7 +11,7 @@ Baseline: main
 
 ## Current stage
 
-v1.8 is on branch `claude/project-thread-a4ihgm` (PR #8), waiting for Joey's approval to merge. See docs/DEVELOPMENT_LOG.md v1.8. New code: `FTINT`, `glyphTex`, `batTex`, `startRoute(k)`, `routeTerminal()`, `buildRouteMesh()`. The terminal route's bus 102 and stop name need the admissions team's check.
+v1.8 is live on the public URL (PR #8 merged to `main` on 2026-12-03 at Joey's request). See docs/DEVELOPMENT_LOG.md v1.8. New code: `FTINT`, `glyphTex`, `batTex`, `startRoute(k)`, `routeTerminal()`, `buildRouteMesh()`. The terminal route's bus 102 and stop name need the admissions team's check.
 
 v1.7 is live on the public URL (PR #7 merged to `main` on 2026-12-03 at Joey's request). See docs/DEVELOPMENT_LOG.md v1.7. New code: `#festTag`, `SUN`/`isDark`, `clearAt`/`SPORTP`, `soliTap`/`TAPL`; `walkWith` defaults to true.
 
