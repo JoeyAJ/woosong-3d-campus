@@ -99,3 +99,16 @@ Joey's feedback on v1.6: the sports ground looked gone, day/night should follow 
 - **No overlaps** (`clearAt`, `SPORTP`): the Christmas tree is placed at the nearest spot on campus at least 5.5 units from any building and off the sports grounds; string lights only hang between lamps when the line between them does not pass through or next to a building.
 - **Sol-i as a walking friend**: "walk with me" is on by default. If the visitor already allowed location for the site, location starts by itself and Sol-i follows beside them; otherwise it starts when they turn location on. Tapping Sol-i makes it hop or spin and say a short line (`soliTap`, `TAPL`); tapping again within 4 seconds opens the ask panel.
 - Tests: Playwright (SwiftShader): Christmas by day and night on both campuses, holiday list on desktop and iPhone 13, day/night button, simulated location on campus (Sol-i follows), single and double tap on Sol-i. No page errors.
+
+## v1.8 (2026-12-03)
+
+Joey's feedback on v1.7: drop Buddha's Birthday and National Foundation Day; make Hangul Day, Chuseok and Halloween feel like the holiday across the whole scene; remove the Tour and Arrival-route buttons (Sol-i moved too fast and the camera had to be moved by hand) and instead give two fixed routes in Sol-i's questions, from the bus terminal and from Daejeon Station; make the phone layout easier to use.
+
+- **Holidays**: Buddha's Birthday and National Foundation Day removed. Holiday mood (`FTINT`) shifts the sky, light and fog toward the holiday colours by day and night: Halloween violet with orange sun, Chuseok golden, Hangul Day clear blue. New decorations: floating Hangul letters in the logo colours (Hangul Day), bats circling both campuses and bigger pumpkins (Halloween), rising sky lanterns and the moon showing by day (Chuseok).
+- **Routes** (`startRoute(k)`, `ROUTE_ST`, `routeTerminal()`): the Tour and Arrival-route buttons are gone. Sol-i's question panel has two fixed routes, also found by typing (客运站 / 터미널 / terminal, 大田站 / 대전역 / Daejeon Station):
+  - From Daejeon Complex Terminal: bus 102 to the Woosong Univ. West Campus stop (East Gate entrance), East Gate (main gate), W7, W16, W3.
+  - From Daejeon Station: Line 1 one stop to Daedong Station, South Gate, W16, W7, W1, W3 (the earlier arrival route).
+  - Sol-i starts at the first stop, walks at about a third of the old speed, and the camera follows from above by itself. A few seconds after Sol-i arrives the next step starts (paused while you move the camera); Previous, Next and Exit buttons stay in the card.
+  - The bus 102 and stop name come from the page's existing transit card; Rome2Rio suggests bus 201 plus Line 1 as another option. Stop names should be checked by the admissions team.
+- **Phone layout**: shorter header (subtitle hidden), larger 3D view (nearly full screen height), smaller holiday badge that hides during a route, larger buttons in the question and holiday panels, and the route camera sits higher so Sol-i stays above the bottom sheet.
+- Tests: Playwright (SwiftShader): both routes on desktop and iPhone 13, Hangul Day / Chuseok / Halloween by day, Halloween close-up with bats and pumpkins. No page errors.
