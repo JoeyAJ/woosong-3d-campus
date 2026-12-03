@@ -15,6 +15,7 @@ Status: V1_5_LIVE_PENDING_ACCEPTANCE
 7. v1.6 (2026-12-03) — scene menu with collapsible lists, stronger holiday scenes, entrances facing campus, visible West Gate, East Gate main-gate name stone.
 8. v1.7 (2026-12-03) — sports ground uncovered, day/night by clock with a toolbar switch, holiday-only list, decorations clear of buildings, Sol-i walks with you and reacts to taps.
 9. v1.8 (2026-12-03) — holiday moods (Hangul Day, Chuseok, Halloween), two fixed routes in Sol-i's questions instead of Tour/Arrival buttons, phone layout.
+10. v1.9 (2026-12-03) — routes walk around the name stone; route cards list bus, metro, taxi and walking options.
 
 ## Next (Joey decides order)
 

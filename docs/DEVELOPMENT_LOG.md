@@ -112,3 +112,14 @@ Joey's feedback on v1.7: drop Buddha's Birthday and National Foundation Day; mak
   - The bus 102 and stop name come from the page's existing transit card; Rome2Rio suggests bus 201 plus Line 1 as another option. Stop names should be checked by the admissions team.
 - **Phone layout**: shorter header (subtitle hidden), larger 3D view (nearly full screen height), smaller holiday badge that hides during a route, larger buttons in the question and holiday panels, and the route camera sits higher so Sol-i stays above the bottom sheet.
 - Tests: Playwright (SwiftShader): both routes on desktop and iPhone 13, Hangul Day / Chuseok / Halloween by day, Halloween close-up with bats and pumpkins. No page errors.
+
+## v1.9 (2026-12-03)
+
+Joey's feedback on v1.8 (iPad screenshot): the route line and Sol-i went straight through the East Gate name stone, and the ways to arrive were incomplete (Daedong Station Exit 7 has buses; taxis from the terminal).
+
+- **Name stone is solid**: its footprint (plus a margin) is added to the building outlines and the walking grid is rebuilt, so routes, Sol-i and "walk with me" go around it. Checked: neither route's line enters any building outline or the stone.
+- **Ways to arrive** (`opts` on the first step, `.ways` in the route card):
+  - From Daejeon Station: Line 1 one stop to Daedong (Woosong Univ.), Exit 7; walk to the South Gate (minutes computed on the path grid, about 10); bus 102 or 311 from the "대동역7번출구" stop (stop list from Namuwiki, stop 11210 serves 102, 311, 605, 608) to the Woosong Univ. West Campus stop; taxi from the East Plaza stand.
+  - From Daejeon Complex Terminal: bus 102; taxi (about 3 km, around 10 min depending on traffic); bus + Line 1 via Daejeon Station (about 40 min, Rome2Rio); walk (about 3 km, around 35 min, Rome2Rio).
+  - Bus numbers and the get-off stop are marked "to be checked by Admissions".
+- Tests: Playwright (SwiftShader): both routes' cards, route-line check against building outlines and the stone. No page errors.
