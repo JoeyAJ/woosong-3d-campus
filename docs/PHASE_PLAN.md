@@ -12,6 +12,7 @@ Status: V1_5_LIVE_PENDING_ACCEPTANCE
 4. v1.3 (2026-12-03) — terrain and Kakao-checked positions, Woosong-colour liquid-glass UI, phone layout, pixel-art Sol-i, WebP photos.
 5. v1.4 (2026-12-03) — resizable desktop layout with independent panel scroll, browser language, Sol-i tells you where you are.
 6. v1.5 (2026-12-03) — ask Sol-i with walking directions, night by season, holiday scenes.
+7. v1.6 (2026-12-03) — scene menu with collapsible lists, stronger holiday scenes, entrances facing campus, visible West Gate, East Gate main-gate name stone.
 
 ## Next (Joey decides order)
 

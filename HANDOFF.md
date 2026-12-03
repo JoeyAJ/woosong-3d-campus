@@ -1,8 +1,8 @@
 # 又松大學 3D 校園預覽 — handoff
 
 Project: WOOSONG_3D_CAMPUS
-Task: v1.5 — ask Sol-i and walking directions, night by season, holiday scenes
-Status: LIVE_PENDING_OWNER_ACCEPTANCE
+Task: v1.6 — scene menu, stronger holidays, entrance directions, West Gate view, East Gate name stone
+Status: PR_OPEN_PENDING_OWNER_APPROVAL
 PreparedAt: 2026-12-03T15:45:00+09:00
 Last Developer: Claude (claude.ai session)
 Executed by: Claude
@@ -10,6 +10,8 @@ Actual Model: see DEVELOPMENT_LOG; v1.3 in a Claude Code project session
 Baseline: main
 
 ## Current stage
+
+v1.6 is on branch `claude/project-thread-a4ihgm` (PR #6), waiting for Joey's approval to merge. See docs/DEVELOPMENT_LOG.md v1.6. New code: scene menu `#scene`/`renderScene`, garlands `GARL` and `signTex`, door direction in `stopPt` (`inD`), gate camera in `focus`, East Gate name stone. The name stone design is generic, not checked against a photo.
 
 v1.5 is live on the public URL (PR #5 merged to `main` on 2026-12-03 at Joey's request). See docs/DEVELOPMENT_LOG.md v1.5. New code: `openAsk`/`askRun`/`askFind`/`SYN`/`IDX`, `navTo`/`drawNav`/`onNavPos`, night palette `NS` and `moon`, holidays `FESTS`/`festBuild`/`festStep`. Sol-i's answers are keyword matching only; a real AI chat would need a server and an API key.
 
