@@ -113,6 +113,18 @@ Joey's feedback on v1.7: drop Buddha's Birthday and National Foundation Day; mak
 - **Phone layout**: shorter header (subtitle hidden), larger 3D view (nearly full screen height), smaller holiday badge that hides during a route, larger buttons in the question and holiday panels, and the route camera sits higher so Sol-i stays above the bottom sheet.
 - Tests: Playwright (SwiftShader): both routes on desktop and iPhone 13, Hangul Day / Chuseok / Halloween by day, Halloween close-up with bats and pumpkins. No page errors.
 
+## v1.10 (2026-12-03)
+
+Joey's feedback on v1.9: Korea doesn't hang lanterns for Seollal, and the lantern sentence should go; nicer jack-o'-lanterns that do something when tapped; gift boxes at Christmas; fireworks and Santa's sleigh should be visible without zooming out.
+
+- **Seollal**: no lanterns. The greeting no longer mentions them (zh 春节快乐！新的一年万事如意！, ko 새해 복 많이 받으세요!, en Happy Lunar New Year!). Warm string lights and fireworks stay.
+- **Jack-o'-lanterns**: ribbed pumpkin shape with a stem and a carved face (eyes, nose, jagged mouth) that glows at night. Lamp-side and scattered pumpkins are one tappable set.
+- **Tap a pumpkin or a gift**: it hops and spins, sparkles burst out, and Sol-i says a random line in the caption (8 Halloween lines, 8 Christmas wishes, in three languages; never the same line twice in a row). Holiday greetings now tell visitors to tap.
+- **Gift boxes at Christmas**: 9 around each tree plus about 34 across both campuses, in six colours with ribbons and a bow.
+- **Fireworks and sleigh follow the view**: bursts are placed in the upper part of the current view at a depth that follows the zoom; the sleigh crosses the current view every ~12 s. Both draw over buildings so they are not hidden. Daytime fireworks use normal blending so colours show on snow and bright sky.
+- Code: `FLINES`, `tapSet`, `festTap`, `festPop`, `pumpMats`, `giftGeo`; picking checks holiday props before buildings.
+- Tests: Playwright (SwiftShader), desktop and iPhone 13: close-up pumpkin at night and day, tap line in caption, gifts at night and day, sleigh in a close view, New Year fireworks in a close view at night, Seollal fireworks by day. No page errors.
+
 ## v1.9 (2026-12-03)
 
 Joey's feedback on v1.8 (iPad screenshot): the route line and Sol-i went straight through the East Gate name stone, and the ways to arrive were incomplete (Daedong Station Exit 7 has buses; taxis from the terminal).
