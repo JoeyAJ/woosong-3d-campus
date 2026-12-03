@@ -2,7 +2,7 @@
 
 Project: WOOSONG_3D_CAMPUS
 Task: v1.11 — flickering jack-o'-lanterns, surprise burst, Sol-i's tap hint, holidays by date
-Status: PR_OPEN_PENDING_OWNER_APPROVAL
+Status: LIVE_PENDING_OWNER_ACCEPTANCE
 PreparedAt: 2026-12-03T15:45:00+09:00
 Last Developer: Claude (claude.ai session)
 Executed by: Claude
@@ -11,7 +11,7 @@ Baseline: main
 
 ## Current stage
 
-v1.11 is on branch `claude/project-thread-a4ihgm` (PR #11), waiting for Joey's approval to merge. See docs/DEVELOPMENT_LOG.md v1.11. New code: `surprise`, `festHint`, `propSet`, `nearestProp`, `#surp`, `#fhint`; Halloween and Christmas dates in `FESTS`.
+v1.11 is live on the public URL (PR #11 merged to `main` on 2026-12-03 at Joey's request), waiting for Joey's acceptance. See docs/DEVELOPMENT_LOG.md v1.11. New code: `surprise`, `festHint`, `propSet`, `nearestProp`, `#surp`, `#fhint`; Halloween and Christmas dates in `FESTS`.
 
 v1.10 is live on the public URL (PR #10 merged to `main` on 2026-12-03 at Joey's request), waiting for Joey's acceptance. See docs/DEVELOPMENT_LOG.md v1.10. New code: `FLINES`, `tapSet`, `festTap`, `festPop`, `pumpMats`, `giftGeo`; fireworks and the sleigh are placed relative to the camera.
 
