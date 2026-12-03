@@ -353,7 +353,7 @@ const TOUR=['MTR','W13','W16','W7','W19','W1','W3','06'];
 
 /* ---------------- state & helpers ---------------- */
 const qs=s=>document.querySelector(s);
-let lang=(()=>{try{const s=localStorage.getItem('wsu3d-lang');if(s&&L[s])return s}catch(e){}return 'zh'})();
+let lang=(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(q&&L[q])return q}catch(e){}try{const s=localStorage.getItem('wsu3d-lang');if(s&&L[s])return s}catch(e){}return 'zh'})();
 const t=(k,v)=>{let s=L[lang][k]??L.zh[k]??k;if(v)for(const x in v)s=s.replace('{'+x+'}',v[x]);return s};
 const nm=b=>b.n[lang],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const stage=qs('#stage'),tagsEl=qs('#tags');
