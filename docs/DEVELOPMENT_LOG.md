@@ -58,3 +58,12 @@ Released 2026-12-03 15:37 KST: PR #2 merged to `main` (87a4eb1) at Joey's reques
 - **Other**: toggles keep their name and show on/off by the pressed state; language from `?lang=`, then the saved choice, then the browser; meta description, Open Graph image (`og.jpg`), favicon; share/embed default to the public URL. English names fixed: W2 Industry-Academia Hall, W15 Food & Architecture Hall, E3 Academic Information Center.
 - **Still open**: building descriptions need the admissions team's check (OSM names W2 "국제교육센터 / 학군단", which differs from the official list); W14 Korean name; JCFS and 05 positions; real-phone test.
 - Tests: Playwright + SwiftShader screenshots, desktop 1440×900 and iPhone 13 emulation, zh/ko/en, light/dark, night, route, bottom sheet; no console errors. Not tested on a real phone.
+
+## v1.4 (2026-12-03)
+
+Joey's feedback on the live v1.3: the info panel and the 3D view should be resizable, scrolling the info panel must not move the 3D view, the language should follow the browser, and tapping Sol-i should tell you where you are.
+
+- **Desktop layout** (≥900 px wide and ≥620 px tall): the page no longer scrolls; the 3D view fills the height and the info panel scrolls on its own. A drag handle (`#split`, role separator) between them sets `--side-w` (300 px to 55% of the window, max 760 px), with arrow keys, Home/End, double-click to reset; the width is kept in localStorage `wsu3d-side`. Choosing a building scrolls the panel back to the card. Lower windows keep the old sticky panel; phones are unchanged.
+- **Language**: the browser language decides (zh/ko/en, anything else English). A language picked by hand is kept only for the current visit (sessionStorage); the old permanent setting is removed on load. `?lang=` still overrides.
+- **Sol-i**: tapping Sol-i asks for location once (`soliWhere`, `soliTell`) and says which campus you are on, the building you are in or the nearest one with distance and direction, two more nearby buildings, the nearest gate, and the accuracy if worse than 40 m, with a button to open that building. The camera flies to you and Sol-i walks to you on campus. Off campus over 4 km it gives the distance; without permission it says how to allow it.
+- Tests: Playwright (SwiftShader) at 1440×900 (ko), 1280×720 (zh-TW → 中文), iPhone 13 (fr → English) with a simulated location on the West Campus; drag handle, independent panel scroll and Sol-i answer checked. No page errors.

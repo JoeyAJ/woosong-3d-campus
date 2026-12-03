@@ -1,8 +1,8 @@
 # 又松大學 3D 校園預覽 — handoff
 
 Project: WOOSONG_3D_CAMPUS
-Task: v1.3 — terrain and positions, Woosong-colour liquid-glass UI, phone layout, pixel-art Sol-i, performance
-Status: LIVE_PENDING_OWNER_ACCEPTANCE
+Task: v1.4 — resizable desktop layout with independent panel scroll, browser language, Sol-i tells you where you are
+Status: DELIVERED_PENDING_OWNER_ACCEPTANCE
 PreparedAt: 2026-12-03T15:45:00+09:00
 Last Developer: Claude (claude.ai session)
 Executed by: Claude
@@ -10,6 +10,8 @@ Actual Model: see DEVELOPMENT_LOG; v1.3 in a Claude Code project session
 Baseline: main
 
 ## Current stage
+
+v1.4 is on branch `claude/project-thread-a4ihgm` (pull request to `main`, not live yet). See docs/DEVELOPMENT_LOG.md v1.4. New code: `#split` drag handle and `--side-w`, `soliWhere`/`soliTell`.
 
 v1.3 is live at https://joeyaj.github.io/woosong-3d-campus/ (PR #2 merged to `main` as 87a4eb1 on 2026-12-03, Joey approved). Changes are listed in docs/DEVELOPMENT_LOG.md under v1.3. New code: terrain (`DEM`, `terr`, `lift`, `drapeGeo`), pixel Sol-i (`soliFrame`, `drawSoli`, `soliPose`), phone sheet (`openSheet`, `closeSheet`), label de-clutter (`declutter`). Photos are files in `photos/` (WebP); logos in `brand/`.
 
