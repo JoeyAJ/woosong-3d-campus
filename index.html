@@ -50,7 +50,11 @@ header p{margin:2px 0 0;font-size:13px;color:var(--mute)}
 .stats span:nth-child(3n+1) b{color:var(--g)}.stats span:nth-child(3n+2) b{color:var(--b)}.stats span:nth-child(3n) b{color:var(--r)}
 main{display:grid;gap:14px;padding:0 max(3vw,12px) 24px}
 @media(max-width:899px){#list{max-height:60vh;overflow:auto}}
-@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) 380px;align-items:start}aside{position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}#list{flex:1;overflow:auto}}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) 14px var(--side-w,400px);gap:0;align-items:start}aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 2px 8px}}
+@media(min-width:900px) and (min-height:620px){html,body{height:100%}body{display:flex;flex-direction:column;overflow:hidden}main{flex:1;min-height:0;align-items:stretch;padding-bottom:6px}.stage{height:100%;min-height:0}aside{position:static;max-height:none;height:100%;min-height:0}footer.joey-credit{flex:none;padding-top:4px;padding-bottom:8px}}
+.split{display:none}
+@media(min-width:900px){.split{display:block;position:relative;cursor:col-resize;touch-action:none;border-radius:8px;outline:none}.split::before{content:"";position:absolute;left:50%;top:50%;width:4px;height:46px;margin:-23px 0 0 -2px;border-radius:4px;background:var(--line);transition:background .15s,height .15s}.split:hover::before,.split:focus-visible::before,.split.drag::before{background:var(--b);height:84px;margin-top:-42px}.split:focus-visible{box-shadow:inset 0 0 0 2px var(--b)}body.resizing{cursor:col-resize;user-select:none}body.resizing .stage{pointer-events:none}}
+.cap button{display:block;pointer-events:auto;font:inherit;font-size:13px;font-weight:700;margin-top:8px;min-height:34px;padding:0 12px;border-radius:999px;border:0;background:var(--g);color:#fff;cursor:pointer}.cap .near{display:block;color:var(--mute);font-size:13px;margin-top:4px}
 .stage{position:relative;height:clamp(420px,70vh,800px);border-radius:22px;overflow:hidden;background:#e9e7e3;border:1px solid var(--glass-bd);box-shadow:var(--shadow);touch-action:none}
 .stage canvas{display:block;width:100%;height:100%}
 #tags{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
@@ -199,6 +203,7 @@ html:lang(zh) .joey-credit [lang="zh-CN"],html:lang(ko) .joey-credit [lang="ko"]
     <div class="cap" id="cap" aria-live="polite"><i aria-hidden="true"></i><div id="capT"></div></div>
     <div id="err" data-i="err"></div>
   </section>
+  <div class="split" id="split" role="separator" aria-orientation="vertical" tabindex="0" aria-valuemin="300"></div>
   <aside>
     <div class="card" id="card" aria-live="polite"></div>
     <div class="tabs" role="group" id="tabs"><button data-t="b"></button><button data-t="m"></button><button data-t="f"></button></div>
@@ -253,7 +258,7 @@ zh:{title:'又松大学 3D 校园预览',sub:'西校区 · 东校区 · 点按�
  shareNote:'二维码会打开当前选中的建筑。招生说明会可直接展示此二维码，学生扫码即可浏览。',shareAll:'整个校园',
 busT:'公交与地铁',busStop:'最近车站',busLines:'公交线路',busWalk:'步行约 {m} 分钟',busMtr:'到地铁大东站步行约 {m} 分钟',busTip:'小贴士',busSrc:'线路来源：又松大学官网“交通指南”，步行时间按地图路径估算；出行前请用 Kakao 地图或大田公交 App 确认。',busGate:'最近的校门',busNone:'这个门附近没有直达市区的公交。',
  locNo:'当前环境不允许定位。把本页面放到学校官网（HTTPS）后即可使用。',locWait:'正在定位…',locFar:'你目前不在校园附近，距离大东站约 {d} 公里。',locOk:'这是你目前的大致位置（误差可能较大）。',me:'我',
- soliHi:'你好！我是<b>松松</b>，又松大学的小松树。点「松松导览」，我带你逛校园！',soliRoute:'跟我来，我们从地铁站走到宿舍！'},
+ soliHi:'你好！我是<b>松松</b>，又松大学的小松树。点「松松导览」，我带你逛校园；在校园里点我，我告诉你现在在哪儿！',soliRoute:'跟我来，我们从地铁站走到宿舍！',split:'拖动调整预览和信息栏的宽度（双击还原）',soliLocWait:'我看看你在哪儿…',soliNoLoc:'我现在看不到你的位置。允许浏览器定位后再点我一次，我就告诉你在校园哪里！',soliIn:'你现在在 <b>{b}</b> 里面或旁边。',soliCampus:'你在<b>{c}</b>。离你最近的是 <b>{b}</b>，在你{dir}约 {m} 米。',soliOff:'你在校园外，离 <b>{b}</b> 约 {m} 米（{dir}）。',soliAlso:'附近还有：{l}',soliGate:'最近的校门：{b}（约 {m} 米）',soliAcc:'定位误差约 {m} 米，仅供参考。',soliGo:'看 {b}',campW:'西校区',campE:'东校区',campSB:'Solbridge 校区',dirs:'北,东北,东,东南,南,西南,西,西北',dirFmt:'{d}方'},
 ko:{title:'우송대학교 3D 캠퍼스 미리보기',sub:'서캠퍼스 · 동캠퍼스 · 번호를 눌러 건물을 알아보세요',hint:'한 손가락 회전 · 두 손가락 확대/이동',err:'3D 모델을 불러오지 못했습니다. 네트워크를 확인한 뒤 새로고침하세요.',
  note:'건물 윤곽은 OpenStreetMap, 지형은 위성 고도 자료, 높이는 공식 층수를 따릅니다. 일부 건물 위치는 대략적입니다. 학과·기관·편의시설의 건물 정보는 학교 홈페이지 캠퍼스맵에서 가져왔고, 건물 소개는 예시 문구로 입학팀 확인이 필요합니다.',
  s1:'개 서캠퍼스 건물',s2:'개 기숙사',s3:'개 학과 위치 검색',s4:'대동역, 대전역에서 한 정거장',line1:'1호선',noPhoto:'사진 준비 중',floors:'층별 안내',floorSrc:'자료·사진 출처: 우송대학교 홈페이지 캠퍼스맵',photoSrc:'사진: 우송대학교 홈페이지',
@@ -270,7 +275,7 @@ ko:{title:'우송대학교 3D 캠퍼스 미리보기',sub:'서캠퍼스 · 동�
  shareNote:'QR 코드는 지금 선택한 건물을 엽니다. 입학 설명회에서 바로 보여 줄 수 있습니다.',shareAll:'캠퍼스 전체',
 busT:'버스·지하철',busStop:'가까운 정류장',busLines:'버스 노선',busWalk:'걸어서 약 {m}분',busMtr:'대동역까지 걸어서 약 {m}분',busTip:'팁',busSrc:'노선 출처: 우송대학교 홈페이지 「찾아오시는 길」. 도보 시간은 지도 경로로 계산한 추정치이니 출발 전 카카오맵이나 대전 버스 앱으로 확인하세요.',busGate:'가까운 출입구',busNone:'이 출입구 근처에는 도심행 버스가 없습니다.',
  locNo:'이 환경에서는 위치를 쓸 수 없습니다. 학교 홈페이지(HTTPS)에 올리면 사용할 수 있습니다.',locWait:'위치를 찾는 중…',locFar:'지금 캠퍼스 근처가 아닙니다. 대동역까지 약 {d}km.',locOk:'현재 대략적인 위치입니다(오차가 클 수 있음).',me:'나',
- soliHi:'안녕! 나는 <b>솔이</b>, 우송대의 꼬마 소나무야. 「솔이 투어」를 누르면 캠퍼스를 안내해 줄게!',soliRoute:'따라와! 지하철역에서 기숙사까지 같이 걸어 보자!'},
+ soliHi:'안녕! 나는 <b>솔이</b>, 우송대의 꼬마 소나무야. 「솔이 투어」를 누르면 캠퍼스를 안내해 줄게. 캠퍼스에서 나를 누르면 지금 어디인지 알려 줄게!',soliRoute:'따라와! 지하철역에서 기숙사까지 같이 걸어 보자!',split:'끌어서 3D 화면과 정보 칸 너비 조절(더블클릭하면 원래대로)',soliLocWait:'어디 있는지 볼게…',soliNoLoc:'지금은 위치를 알 수 없어. 브라우저 위치 권한을 허용하고 나를 다시 눌러 줘!',soliIn:'지금 <b>{b}</b> 안이나 바로 옆에 있어.',soliCampus:'<b>{c}</b>에 있어. 가장 가까운 건물은 <b>{b}</b>, {dir}으로 약 {m}m.',soliOff:'캠퍼스 밖이야. <b>{b}</b>까지 약 {m}m ({dir}).',soliAlso:'근처: {l}',soliGate:'가장 가까운 문: {b} (약 {m}m)',soliAcc:'위치 오차 약 {m}m, 참고만 해 줘.',soliGo:'{b} 보기',campW:'서캠퍼스',campE:'동캠퍼스',campSB:'솔브릿지 캠퍼스',dirs:'북,북동,동,남동,남,남서,서,북서',dirFmt:'{d}쪽'},
 en:{title:'Woosong University 3D Campus',sub:'West Campus · East Campus · tap a number to explore each building',hint:'One finger to rotate · two fingers to zoom / pan',err:'The 3D model could not load. Check your connection and refresh.',
  note:'Footprints from OpenStreetMap, terrain from satellite elevation data, heights from official floor counts; some positions are approximate. Majors, offices and amenities per building come from the university\'s campus map; building blurbs are sample text pending review.',
  s1:'West Campus buildings',s2:'dormitories',s3:'majors you can locate',s4:'Daedong Stn, one stop from Daejeon',line1:'Line 1',noPhoto:'Photo coming soon',floors:'Floor guide',floorSrc:'Data and photos: Woosong University campus map (official site).',photoSrc:'Photo: Woosong University website',
@@ -287,7 +292,7 @@ en:{title:'Woosong University 3D Campus',sub:'West Campus · East Campus · tap 
  shareNote:'The QR code opens the building selected now. Show it at recruitment fairs so students can scan and explore.',shareAll:'Whole campus',
 busT:'Bus & subway',busStop:'Nearest stop',busLines:'Bus lines',busWalk:'about {m} min walk',busMtr:'about {m} min walk to Daedong Station',busTip:'Tip',busSrc:'Lines from the Woosong University “Getting here” page; walking times are estimated from the map paths. Check KakaoMap or the Daejeon bus app before you go.',busGate:'Nearest gate',busNone:'No direct downtown bus near this gate.',
  locNo:'Location is not allowed here. It works once this page is hosted on the university website (HTTPS).',locWait:'Finding you…',locFar:'You are not near campus — about {d} km from Daedong Station.',locOk:'This is roughly where you are (may be off by a lot).',me:'Me',
- soliHi:'Hi! I\'m <b>Sol-i</b>, Woosong\'s little pine tree. Tap “Tour with Sol-i” and I\'ll show you around!',soliRoute:'Follow me — from the subway to your dorm!'}};
+ soliHi:'Hi! I\'m <b>Sol-i</b>, Woosong\'s little pine tree. Tap “Tour with Sol-i” and I\'ll show you around — or tap me on campus and I\'ll tell you where you are!',soliRoute:'Follow me — from the subway to your dorm!',split:'Drag to resize the 3D view and the info panel (double-click to reset)',soliLocWait:'Let me see where you are…',soliNoLoc:'I can\'t see your location yet. Allow location in your browser, then tap me again!',soliIn:'You are in or right next to <b>{b}</b>.',soliCampus:'You are on the <b>{c}</b>. The closest building is <b>{b}</b>, about {m} m to the {dir}.',soliOff:'You are off campus, about {m} m from <b>{b}</b> ({dir}).',soliAlso:'Also nearby: {l}',soliGate:'Nearest gate: {b} (about {m} m)',soliAcc:'Location may be off by about {m} m.',soliGo:'Show {b}',campW:'West Campus',campE:'East Campus',campSB:'SolBridge campus',dirs:'north,northeast,east,southeast,south,southwest,west,northwest',dirFmt:'{d}'}};
 
 /* ---------------- data ---------------- */
 // id, zh, ko, en, cat, map x, map y, width, depth, floors, colour, desc zh|ko|en, ground offset, area W/E/X
@@ -407,7 +412,7 @@ const TOUR=['MTR','W13','W16','W7','W19','W1','W3','06'];
 
 /* ---------------- state & helpers ---------------- */
 const qs=s=>document.querySelector(s);
-let lang=(()=>{const u=new URLSearchParams(location.search).get('lang');if(u&&L[u])return u;try{const s=localStorage.getItem('wsu3d-lang');if(s&&L[s])return s}catch(e){}for(const l of navigator.languages||[navigator.language||'']){const k=String(l).slice(0,2).toLowerCase();if(L[k])return k}return 'zh'})();
+let lang=(()=>{const u=new URLSearchParams(location.search).get('lang');if(u&&L[u])return u;try{localStorage.removeItem('wsu3d-lang');const s=sessionStorage.getItem('wsu3d-lang');if(s&&L[s])return s}catch(e){}for(const l of navigator.languages||[navigator.language||'']){const k=String(l).slice(0,2).toLowerCase();if(L[k])return k}return 'en'})();
 const t=(k,v)=>{let s=L[lang][k]??L.zh[k]??k;if(v)for(const x in v)s=s.replace('{'+x+'}',v[x]);return s};
 const nm=b=>b.n[lang],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const stage=qs('#stage'),tagsEl=qs('#tags');
@@ -994,6 +999,7 @@ function select(b,o={}){
   const s=b.cat=='gate'?2.2:Math.max(b.w,b.dep,3)*.75+.8;ring.scale.set(s,s,1);ring.position.set(b.x,b.base+.08,b.z);ring.visible=true;
   if(!followOn())focus(b);walkTo(stopPt(b));
   if(o.user){bubble.classList.remove('show');qs('#cap').classList.remove('show');openSheet(false)}
+  if(!mobile()){const a=qs('aside');if(a.scrollTop>0)a.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
   try{history.replaceState(null,'','#'+b.id)}catch(e){}
 }
 
@@ -1051,10 +1057,40 @@ const geo2w=(lon,lat)=>[(lon-O_LON)*KX*S,-(lat-O_LAT)*KZ*S];
 const hav=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 const accRing=new THREE.Mesh(new THREE.CircleGeometry(1,48).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x1a73e8,transparent:true,opacity:.12,depthWrite:false}));accRing.visible=false;scene.add(accRing);
 let geoW=null,firstFix=true;
-function onPos(p){const {latitude:la,longitude:lo,accuracy:ac}=p.coords,d=hav(la,lo,O_LAT,O_LON);
+let lastFix=null;
+function onPos(p){const {latitude:la,longitude:lo,accuracy:ac}=p.coords,d=hav(la,lo,O_LAT,O_LON);lastFix={la,lo,ac,d,at:Date.now()};
   if(d>4){meDot.visible=accRing.visible=false;meTag.style.visibility='hidden';stopLoc();return toast(t('locFar',{d:d.toFixed(1)}),5000)}
   const [x,z]=geo2w(lo,la),y=groundY(x,z);meDot.position.set(x,y+.2,z);meDot.visible=true;accRing.position.set(x,y+.05,z);const r=Math.max(1.5,Math.min(60,(ac||10)*S));accRing.scale.set(r,1,r);accRing.visible=true;meTag.textContent=t('me')+(ac?` ±${Math.round(ac)}m`:'');
   if(firstFix){firstFix=false;flyTo(new THREE.Vector3(x+10,70,z+70),new THREE.Vector3(x,0,z));toast(t('locOk'),5000)}}
+/* Sol-i: tap to hear where you are (from the browser's location) */
+function soliWhere(){
+  if(lastFix&&Date.now()-lastFix.at<60000)return soliTell(lastFix);
+  if(!navigator.geolocation||!window.isSecureContext)return say(t('soliHi')+'<br>'+t('soliNoLoc'),8000);
+  say(t('soliLocWait'),0);
+  navigator.geolocation.getCurrentPosition(p=>{const {latitude:la,longitude:lo,accuracy:ac}=p.coords;lastFix={la,lo,ac,d:hav(la,lo,O_LAT,O_LON),at:Date.now()};soliTell(lastFix)},()=>say(t('soliNoLoc'),8000),{enableHighAccuracy:true,timeout:12000,maximumAge:30000})}
+function soliTell(f){
+  const [x,z]=geo2w(f.lo,f.la),y=groundY(x,z);
+  if(f.d>4){meDot.visible=accRing.visible=false;meTag.style.visibility='hidden';return say(t('locFar',{d:f.d.toFixed(1)}),8000)}
+  meDot.position.set(x,y+.2,z);meDot.visible=true;accRing.position.set(x,y+.05,z);const r=Math.max(1.5,Math.min(60,(f.ac||10)*S));accRing.scale.set(r,1,r);accRing.visible=true;meTag.textContent=t('me')+(f.ac?` ±${Math.round(f.ac)}m`:'');
+  const D=t('dirs').split(','),dirOf=b=>{const a=Math.atan2(b.x-x,-(b.z-z));return t('dirFmt',{d:D[((Math.round(a/(Math.PI/4))%8)+8)%8]})};
+  const m=b=>Math.max(5,Math.round(Math.hypot(b.x-x,b.z-z)/S/5)*5);
+  const real=B.filter(b=>b.poly&&b.cat!='gate'),gates=B.filter(b=>b.cat=='gate'&&!b.bus);
+  const inside=real.find(b=>inPoly(x,z,b.poly));
+  const camp=Object.keys(CAMPUS).find(k=>CAMPUS[k].some(p=>inPoly(x,z,p)));
+  const near=real.filter(b=>b!=inside).sort((a,c)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(c.x-x,c.z-z));
+  const gate=gates.sort((a,c)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(c.x-x,c.z-z))[0];
+  const top=inside||near[0];let html='';
+  if(inside)html=t('soliIn',{b:esc(inside.id+' '+nm(inside))});
+  else if(camp)html=t('soliCampus',{c:t('camp'+camp),b:esc(top.id+' '+nm(top)),dir:dirOf(top),m:m(top)});
+  else html=t('soliOff',{b:esc(top.id+' '+nm(top)),dir:dirOf(top),m:m(top)});
+  const also=near.filter(b=>b!=top).slice(0,2).map(b=>esc(b.id)+' '+esc(nm(b))+' '+m(b)+'m');
+  if(also.length)html+=`<span class="near">${t('soliAlso',{l:also.join(' · ')})}</span>`;
+  if(gate&&!inside)html+=`<span class="near">${t('soliGate',{b:esc(nm(gate)),m:m(gate)})}</span>`;
+  if(f.ac>40)html+=`<span class="near">${t('soliAcc',{m:Math.round(f.ac)})}</span>`;
+  html+=`<button type="button" data-go="${esc(top.id)}">${t('soliGo',{b:esc(top.id)})}</button>`;
+  if(!followOn()){flyTo(new THREE.Vector3(x+10,70,z+70),new THREE.Vector3(x,0,z));if(camp)walkTo({x,z})}
+  say(html,15000,1)}
+qs('#cap').addEventListener('click',e=>{const id=e.target.closest('[data-go]')?.dataset.go;if(id&&by[id]){qs('#cap').classList.remove('show');select(by[id],{user:1})}});
 function stopLoc(){if(geoW!==null){navigator.geolocation.clearWatch(geoW);geoW=null}qs('#bLoc').setAttribute('aria-pressed',false)}
 qs('#bLoc').onclick=()=>{
   if(geoW!==null){stopLoc();meDot.visible=accRing.visible=false;meTag.style.visibility='hidden';return}
@@ -1113,14 +1149,14 @@ function renderStatic(){
   qs('#bTour').textContent=tourT?t('stop'):t('tour');qs('#bTour').setAttribute('aria-pressed',!!tourT);
   qs('#bRoute').textContent=routeI>=0?t('exitRoute'):t('route');qs('#bRoute').setAttribute('aria-pressed',routeI>=0);
   qs('#bSeason').textContent=t('season')+' · '+t(season);qs('#bNight').textContent=t('night');qs('#bNight').setAttribute('aria-pressed',night);qs('#bFx').textContent=t('fx');qs('#bFx').setAttribute('aria-pressed',fxOn);{const mo=qs('#bar').classList.contains('open');qs('#bMore').innerHTML=(mo?'✕':'⋯')+`<span class="ml"> ${t(mo?'less':'more')}</span>`;qs('#bMore').setAttribute('aria-label',t(mo?'less':'more'));qs('#bMore').setAttribute('aria-expanded',mo)}
-  qs('#bView').textContent=t('view')+' · '+t(view);qs('#bLoc').textContent=t('loc');qs('#bShare').textContent=t('share');qs('#bReset').textContent=t('reset');
+  qs('#bView').textContent=t('view')+' · '+t(view);qs('#bLoc').textContent=t('loc');qs('#split').setAttribute('aria-label',t('split'));qs('#split').title=t('split');qs('#bShare').textContent=t('share');qs('#bReset').textContent=t('reset');
   qs('#tabs').querySelectorAll('button').forEach(b=>{b.textContent=t('tab'+b.dataset.t.toUpperCase());b.setAttribute('aria-pressed',b.dataset.t==tab)});
   q.placeholder=t('q'+tab.toUpperCase());q.setAttribute('aria-label',q.placeholder);
   const ft=qs('#ftypes');ft.hidden=tab!='f';ft.innerHTML=['all','food','shop','atm','sport','service'].map(k=>`<button data-ft="${k}" aria-pressed="${ftype==k}">${t(k=='all'?'fall':k)}</button>`).join('');
   B.forEach(b=>{b.tag.textContent=tagFull(b);b.tag._w=0;b.tag.setAttribute('aria-label',nm(b))});meTag.textContent=t('me');
 }
 function renderUI(){renderStatic();renderCard();renderList();if(roomB&&qs('#mRoom').classList.contains('open'))renderRoom();if(qs('#mShare').classList.contains('open'))drawShare()}
-qs('#lang').onclick=e=>{const l=e.target.dataset?.l;if(!l)return;lang=l;try{localStorage.setItem('wsu3d-lang',l)}catch(x){}renderUI();if(routeI>=0)say(`<b>${t('step',{n:routeI+1})} · ${esc(nm(by[ROUTE[routeI].id]))}</b><br>${esc(ROUTE[routeI][lang])}`,0,1)};
+qs('#lang').onclick=e=>{const l=e.target.dataset?.l;if(!l)return;lang=l;try{sessionStorage.setItem('wsu3d-lang',l)}catch(x){}renderUI();if(routeI>=0)say(`<b>${t('step',{n:routeI+1})} · ${esc(nm(by[ROUTE[routeI].id]))}</b><br>${esc(ROUTE[routeI][lang])}`,0,1)};
 
 /* ---------------- picking ---------------- */
 const ray=new THREE.Raycaster(),mp=new THREE.Vector2();let down=null;
@@ -1129,7 +1165,7 @@ renderer.domElement.addEventListener('pointerup',e=>{
   if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
   const r=renderer.domElement.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
   ray.setFromCamera(mp,camera);const h=ray.intersectObjects(pick)[0];if(!h)return;
-  if(h.object.userData.soli){soliS.hop=performance.now();return say(t('soliHi'),6000)}
+  if(h.object.userData.soli){soliS.hop=performance.now();return soliWhere()}
   const b=h.object.userData.b;if(b&&match(b))select(b,{user:1})});
 
 const tip=document.createElement('div');tip.className='tip';stage.appendChild(tip);let hov=null,hovT=0;
@@ -1144,7 +1180,18 @@ addEventListener('hashchange',fromHash);
 
 /* ---------------- loop ---------------- */
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<600?50:40;camera.updateProjectionMatrix()}
-new ResizeObserver(resize).observe(stage);resize();{const v=viewPose('west');camera.position.copy(v.p);controls.target.copy(v.t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash){const o=v.p.clone().sub(v.t).applyAxisAngle(new THREE.Vector3(0,1,0),.9).multiplyScalar(1.7).add(v.t);camera.position.copy(o);setTimeout(()=>flyTo(v.p,v.t,2600),200)}}
+new ResizeObserver(resize).observe(stage);resize();
+{const sp=qs('#split'),root=document.documentElement,MIN=300,KEY='wsu3d-side',mx=()=>Math.max(MIN,Math.min(760,innerWidth*.55)),cur=()=>qs('aside').getBoundingClientRect().width;
+ const set=w=>{w=Math.round(Math.max(MIN,Math.min(mx(),w)));root.style.setProperty('--side-w',w+'px');sp.setAttribute('aria-valuenow',w);sp.setAttribute('aria-valuemax',Math.round(mx()));return w};
+ const save=w=>{try{localStorage.setItem(KEY,w)}catch(e){}};
+ try{const v=+localStorage.getItem(KEY);if(v)set(v)}catch(e){}
+ sp.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();sp.setPointerCapture(e.pointerId);sp.classList.add('drag');document.body.classList.add('resizing');const right=qs('aside').getBoundingClientRect().right;let w=cur();
+  const mv=ev=>{w=set(right-ev.clientX-sp.offsetWidth/2)};
+  const up=ev=>{sp.classList.remove('drag');document.body.classList.remove('resizing');sp.removeEventListener('pointermove',mv);sp.removeEventListener('pointerup',up);sp.removeEventListener('pointercancel',up);save(w)};
+  sp.addEventListener('pointermove',mv);sp.addEventListener('pointerup',up);sp.addEventListener('pointercancel',up)});
+ sp.addEventListener('keydown',e=>{const k={ArrowLeft:24,ArrowRight:-24}[e.key];let w=null;if(k)w=cur()+k;else if(e.key=='Home')w=mx();else if(e.key=='End')w=MIN;if(w==null)return;e.preventDefault();save(set(w))});
+ sp.addEventListener('dblclick',()=>{root.style.removeProperty('--side-w');sp.removeAttribute('aria-valuenow');try{localStorage.removeItem(KEY)}catch(e){}});
+ addEventListener('resize',()=>{if(root.style.getPropertyValue('--side-w'))set(parseInt(root.style.getPropertyValue('--side-w')))})}{const v=viewPose('west');camera.position.copy(v.p);controls.target.copy(v.t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash){const o=v.p.clone().sub(v.t).applyAxisAngle(new THREE.Vector3(0,1,0),.9).multiplyScalar(1.7).add(v.t);camera.position.copy(o);setTimeout(()=>flyTo(v.p,v.t,2600),200)}}
 let loaded=false,compassA=999;const compassSvg=qs('#compassSvg');
 const NORTH=new THREE.Vector3(0,0,-10);
 const v3=new THREE.Vector3(),ease=k=>k<.5?2*k*k:1-(-2*k+2)**2/2;
