@@ -13,6 +13,7 @@ Status: V1_5_LIVE_PENDING_ACCEPTANCE
 5. v1.4 (2026-12-03) — resizable desktop layout with independent panel scroll, browser language, Sol-i tells you where you are.
 6. v1.5 (2026-12-03) — ask Sol-i with walking directions, night by season, holiday scenes.
 7. v1.6 (2026-12-03) — scene menu with collapsible lists, stronger holiday scenes, entrances facing campus, visible West Gate, East Gate main-gate name stone.
+8. v1.7 (2026-12-03) — sports ground uncovered, day/night by clock with a toolbar switch, holiday-only list, decorations clear of buildings, Sol-i walks with you and reacts to taps.
 
 ## Next (Joey decides order)
 
