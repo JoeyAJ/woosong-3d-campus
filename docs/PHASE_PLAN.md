@@ -17,6 +17,7 @@ Status: V1_5_LIVE_PENDING_ACCEPTANCE
 9. v1.8 (2026-12-03) — holiday moods (Hangul Day, Chuseok, Halloween), two fixed routes in Sol-i's questions instead of Tour/Arrival buttons, phone layout.
 10. v1.9 (2026-12-03) — routes walk around the name stone; route cards list bus, metro, taxi and walking options. Holidays: removed Samiljeol, Liberation Day and cherry blossoms; no top badge; Santa's sleigh at Christmas, pumpkins at Halloween, more fireworks.
 11. v1.10 (2026-12-03) — Seollal without lanterns; carved jack-o'-lanterns and Christmas gift boxes that react when tapped; fireworks and sleigh appear in close views.
+12. v1.11 (2026-12-03) — flickering jack-o'-lanterns, a surprise burst in the middle of the screen, Sol-i's tap hint, Halloween and Christmas switch on by date.
 
 ## Next (Joey decides order)
 

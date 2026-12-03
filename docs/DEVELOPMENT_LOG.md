@@ -113,6 +113,17 @@ Joey's feedback on v1.7: drop Buddha's Birthday and National Foundation Day; mak
 - **Phone layout**: shorter header (subtitle hidden), larger 3D view (nearly full screen height), smaller holiday badge that hides during a route, larger buttons in the question and holiday panels, and the route camera sits higher so Sol-i stays above the bottom sheet.
 - Tests: Playwright (SwiftShader): both routes on desktop and iPhone 13, Hangul Day / Chuseok / Halloween by day, Halloween close-up with bats and pumpkins. No page errors.
 
+## v1.11 (2026-12-03)
+
+Joey's feedback on v1.10: jack-o'-lanterns should flicker; tapping a pumpkin or a gift should burst open in front of the visitor before the wish (the caption in the top-left was easy to miss); visitors don't know they can tap, so Sol-i should hint; holidays should switch on by date (all of December is Christmas, Halloween from the day after Hangeul Day to 1 November).
+
+- **Flicker**: jack-o'-lantern faces glow by day too and flicker like candles (mixed sine waves with an occasional dip); steady with reduced motion.
+- **Surprise in the middle of the screen**: a light ring, the line's emoji popping up large, and 34 confetti pieces, then a glass card with Sol-i and the line, and an OK button. Closes on tap or after 6.5 s.
+- **Sol-i's hint**: while Halloween or Christmas is on and nothing has been tapped, a pulsing pill above the toolbar invites the visitor (in their language). Tapping it flies the camera to the nearest pumpkin or gift from a spot with a clear line of sight, the prop hops, and Sol-i says "This one! Tap it". The nearest prop also hops every ~4 s until the first tap.
+- **Dates**: Halloween 10 Oct to 1 Nov, Christmas 1 to 31 Dec. Year-end (fireworks) is still in the holiday list but no longer switches on by itself.
+- Code: `surprise`, `festHint`, `propSet`, `nearestProp`, `#surp`, `#fhint`, `userData.flick`.
+- Tests: Playwright (SwiftShader), desktop and iPhone 13: hint pill, fly to a gift and to a pumpkin, surprise card centred on phone, automatic dates (30 Dec and 1 Dec: Christmas; 10 Oct and 1 Nov: Halloween; 2 Nov: none; 9 Oct: Hangeul Day). No page errors.
+
 ## v1.10 (2026-12-03)
 
 Joey's feedback on v1.9: Korea doesn't hang lanterns for Seollal, and the lantern sentence should go; nicer jack-o'-lanterns that do something when tapped; gift boxes at Christmas; fireworks and Santa's sleigh should be visible without zooming out.

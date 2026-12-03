@@ -1,7 +1,7 @@
 # 又松大學 3D 校園預覽 — handoff
 
 Project: WOOSONG_3D_CAMPUS
-Task: v1.10 — Seollal without lanterns, tappable jack-o'-lanterns and gifts, fireworks and sleigh in close views
+Task: v1.11 — flickering jack-o'-lanterns, surprise burst, Sol-i's tap hint, holidays by date
 Status: LIVE_PENDING_OWNER_ACCEPTANCE
 PreparedAt: 2026-12-03T15:45:00+09:00
 Last Developer: Claude (claude.ai session)
@@ -10,6 +10,8 @@ Actual Model: see DEVELOPMENT_LOG; v1.3 in a Claude Code project session
 Baseline: main
 
 ## Current stage
+
+v1.11 is live on the public URL (PR #11 merged to `main` on 2026-12-03 at Joey's request), waiting for Joey's acceptance. See docs/DEVELOPMENT_LOG.md v1.11. New code: `surprise`, `festHint`, `propSet`, `nearestProp`, `#surp`, `#fhint`; Halloween and Christmas dates in `FESTS`.
 
 v1.10 is live on the public URL (PR #10 merged to `main` on 2026-12-03 at Joey's request), waiting for Joey's acceptance. See docs/DEVELOPMENT_LOG.md v1.10. New code: `FLINES`, `tapSet`, `festTap`, `festPop`, `pumpMats`, `giftGeo`; fireworks and the sleigh are placed relative to the camera.
 
