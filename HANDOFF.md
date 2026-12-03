@@ -2,7 +2,7 @@
 
 Project: WOOSONG_3D_CAMPUS
 Task: v1.5 — ask Sol-i and walking directions, night by season, holiday scenes
-Status: DELIVERED_PENDING_OWNER_ACCEPTANCE
+Status: LIVE_PENDING_OWNER_ACCEPTANCE
 PreparedAt: 2026-12-03T15:45:00+09:00
 Last Developer: Claude (claude.ai session)
 Executed by: Claude
@@ -11,7 +11,7 @@ Baseline: main
 
 ## Current stage
 
-v1.5 is on branch `claude/project-thread-a4ihgm` (pull request to `main`, not live yet). See docs/DEVELOPMENT_LOG.md v1.5. New code: `openAsk`/`askRun`/`askFind`/`SYN`/`IDX`, `navTo`/`drawNav`/`onNavPos`, night palette `NS` and `moon`, holidays `FESTS`/`festBuild`/`festStep`. Sol-i's answers are keyword matching only; a real AI chat would need a server and an API key.
+v1.5 is live on the public URL (PR #5 merged to `main` on 2026-12-03 at Joey's request). See docs/DEVELOPMENT_LOG.md v1.5. New code: `openAsk`/`askRun`/`askFind`/`SYN`/`IDX`, `navTo`/`drawNav`/`onNavPos`, night palette `NS` and `moon`, holidays `FESTS`/`festBuild`/`festStep`. Sol-i's answers are keyword matching only; a real AI chat would need a server and an API key.
 
 v1.4 is live on the public URL (PR #4 merged to `main` on 2026-12-03 at Joey's request). See docs/DEVELOPMENT_LOG.md v1.4. New code: `#split` drag handle and `--side-w`, `soliWhere`/`soliTell`.
 
