@@ -1,7 +1,7 @@
 # Development Plan
 
 Project: WOOSONG_3D_CAMPUS
-Status: V1_3_IN_REVIEW
+Status: V1_3_LIVE_PENDING_ACCEPTANCE
 
 ## Done
 
