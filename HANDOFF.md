@@ -1,7 +1,7 @@
 # 又松大學 3D 校園預覽 — handoff
 
 Project: WOOSONG_3D_CAMPUS
-Task: v1.9 — routes avoid the name stone, arrival options (bus, metro, taxi, walk), holiday clean-up
+Task: v1.10 — Seollal without lanterns, tappable jack-o'-lanterns and gifts, fireworks and sleigh in close views
 Status: LIVE_PENDING_OWNER_ACCEPTANCE
 PreparedAt: 2026-12-03T15:45:00+09:00
 Last Developer: Claude (claude.ai session)
@@ -10,6 +10,8 @@ Actual Model: see DEVELOPMENT_LOG; v1.3 in a Claude Code project session
 Baseline: main
 
 ## Current stage
+
+v1.10 is live on the public URL (PR #10 merged to `main` on 2026-12-03 at Joey's request), waiting for Joey's acceptance. See docs/DEVELOPMENT_LOG.md v1.10. New code: `FLINES`, `tapSet`, `festTap`, `festPop`, `pumpMats`, `giftGeo`; fireworks and the sleigh are placed relative to the camera.
 
 v1.9 is live on the public URL (PR #9 merged to `main` on 2026-12-03 at Joey's request), waiting for Joey's acceptance. See docs/DEVELOPMENT_LOG.md v1.9. New code: stone footprint in `BPOLYS` with `buildNav()` rerun, `walkAB`, route step `opts` and `.ways`, `pumpField` and `santa` in `festBuild`/`festStep`. Removed holidays: samil, cherry, liberation. Bus numbers and stop names in the route cards need the admissions team's check.
 
