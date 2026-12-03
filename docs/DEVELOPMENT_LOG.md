@@ -88,3 +88,14 @@ Joey said the holiday scenes were hard to notice, wanted season/view/holiday swi
 - **West Gate visible** (`focus`): gates are viewed from above and outside the campus, so the gate is no longer behind buildings.
 - **East Gate = main gate**: renamed 东门（正门）/ 동문(정문) / East Gate (Main Gate) with label 正门 / 정문 / Main. A name stone beside the gate shows 우송대학교 and WOOSONG UNIVERSITY with the logo-colour bar. The design is generic (official name and colours); the real stone's shape was not checked against a photo.
 - Tests: Playwright (SwiftShader): scene menu on desktop and iPhone 13, view switch from the menu, Christmas by day and night, Buddha's Birthday at night, West Gate and W3 views, East Gate name stone in Korean. No page errors.
+
+## v1.7 (2026-12-03)
+
+Joey's feedback on v1.6: the sports ground looked gone, day/night should follow the clock with an easy manual switch, only the holiday choice should be a collapsible list, the Christmas tree cut into buildings, and Sol-i should walk with you by default like a friend and react when tapped instead of opening the question box at once.
+
+- **Sports ground**: the floating holiday sign from v1.6 sat right over the West Campus field. The 3D sign is removed; the holiday name and greeting now show as a coloured badge at the top of the 3D view (`#festTag`), so nothing covers the map.
+- **Day and night** (`SUN`, `isDark`): night is chosen from the visitor's clock using approximate Daejeon sunrise and sunset for each month, and rechecked every minute. The ☀ Day / ☾ Night button is back on the toolbar; tapping it switches by hand (then the clock no longer overrides it).
+- **Buttons**: View cycles West / East / Full again, Season and Effects are back under More, and only the Holiday button opens a list (`#scene`, holiday only).
+- **No overlaps** (`clearAt`, `SPORTP`): the Christmas tree is placed at the nearest spot on campus at least 5.5 units from any building and off the sports grounds; string lights only hang between lamps when the line between them does not pass through or next to a building.
+- **Sol-i as a walking friend**: "walk with me" is on by default. If the visitor already allowed location for the site, location starts by itself and Sol-i follows beside them; otherwise it starts when they turn location on. Tapping Sol-i makes it hop or spin and say a short line (`soliTap`, `TAPL`); tapping again within 4 seconds opens the ask panel.
+- Tests: Playwright (SwiftShader): Christmas by day and night on both campuses, holiday list on desktop and iPhone 13, day/night button, simulated location on campus (Sol-i follows), single and double tap on Sol-i. No page errors.
