@@ -1,7 +1,7 @@
 # 又松大學 3D 校園預覽 — handoff
 
 Project: WOOSONG_3D_CAMPUS
-Task: v1.7 — feedback on v1.6: sports ground, day/night by clock, holiday-only list, no overlaps, Sol-i walking friend
+Task: v1.8 — holiday moods, fixed routes from bus terminal and Daejeon Station, phone layout
 Status: LIVE_PENDING_OWNER_ACCEPTANCE
 PreparedAt: 2026-12-03T15:45:00+09:00
 Last Developer: Claude (claude.ai session)
@@ -10,6 +10,8 @@ Actual Model: see DEVELOPMENT_LOG; v1.3 in a Claude Code project session
 Baseline: main
 
 ## Current stage
+
+v1.8 is live on the public URL (PR #8 merged to `main` on 2026-12-03 at Joey's request). See docs/DEVELOPMENT_LOG.md v1.8. New code: `FTINT`, `glyphTex`, `batTex`, `startRoute(k)`, `routeTerminal()`, `buildRouteMesh()`. The terminal route's bus 102 and stop name need the admissions team's check.
 
 v1.7 is live on the public URL (PR #7 merged to `main` on 2026-12-03 at Joey's request). See docs/DEVELOPMENT_LOG.md v1.7. New code: `#festTag`, `SUN`/`isDark`, `clearAt`/`SPORTP`, `soliTap`/`TAPL`; `walkWith` defaults to true.
 
