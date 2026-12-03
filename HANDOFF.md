@@ -1,15 +1,19 @@
 # 又松大學 3D 校園預覽 — handoff
 
 Project: WOOSONG_3D_CAMPUS
-Task: v1.2 — Sol-i clipping, animation and night glow, west gate vehicle entrance, W3 door, effects switch
+Task: v1.3 — terrain and positions, Woosong-colour liquid-glass UI, phone layout, pixel-art Sol-i, performance
 Status: DELIVERED_PENDING_OWNER_ACCEPTANCE
-PreparedAt: 2026-11-16T20:10:00+09:00
+PreparedAt: 2026-12-03T15:30:00+09:00
 Last Developer: Claude (claude.ai session)
 Executed by: Claude
-Actual Model: claude-fable-5-2 (v1.1); earlier v1 work in the same session
+Actual Model: see DEVELOPMENT_LOG; v1.3 in a Claude Code project session
 Baseline: main
 
 ## Current stage
+
+v1.3 is on branch `claude/project-thread-a4ihgm` (pull request to `main`). Changes are listed in docs/DEVELOPMENT_LOG.md under v1.3. New code: terrain (`DEM`, `terr`, `lift`, `drapeGeo`), pixel Sol-i (`soliFrame`, `drawSoli`, `soliPose`), phone sheet (`openSheet`, `closeSheet`), label de-clutter (`declutter`). Photos are files in `photos/` (WebP); logos in `brand/`.
+
+Earlier:
 
 v1.2 is live at https://joeyaj.github.io/woosong-3d-campus/ (GitHub Pages, root of `main`). Joey has not yet reviewed v1.2. Entry documents: PRD.md, docs/PRODUCT_CHARTER.md, docs/PHASE_PLAN.md, docs/DEVELOPMENT_LOG.md.
 
@@ -30,19 +34,19 @@ Working, single file `index.html` (~890 lines + embedded data: GEO, photos, logo
 ## Where things are in index.html
 - `L` – UI strings (zh/ko/en). `RAW`, `OVR`, `TXT` – building list, corrections, descriptions.
 - `M` majors, `O` offices, `FA` amenities, `FL`/`FT` floor guide + translations, `DORM`, `ROUTE`, `TOUR`.
-- `PHOTO_SRC`, `LOGO` – embedded base64 (CSP of the first host only allowed data: images).
+- `PHOTO_SRC` – list of ids; images are `photos/<id>.webp`. Logos: `brand/woosong-logo-color.svg` (light), `brand/woosong-logo-white.svg` (dark).
 - `GEO` – OpenStreetMap data in metres: buildings, roads, areas, bus stops, subway exits.
 - Scene: `special{}` per-building models (W13, W19, W7, 06, JCFS), `MAN` manual placements, nav grid + `astar`, trees, cars, people, Sol-i, season effects, `GATE_BUS` bus lines and tips.
 
 ## How to update
 - Text, majors, offices, floors: edit the data arrays; no build needed.
 - Bus lines/tips: `GATE_BUS` (source: wsu.ac.kr "찾아오시는 길 / 대중교통"). Re-check every semester.
-- New photo: add to `PHOTO_SRC` keyed by building id.
+- New photo: save `photos/<id>.webp` (≤960 px wide) and add the id to `PHOTO_SRC`.
 - Re-fetch map data if buildings change (OSM API, local metres around 36.3356, 127.4444).
 - Deploy: push to `main`; GitHub Pages serves the root.
 
 ## Known gaps
-- Approximate positions: JCFS, S1–S5, 05, E6–E11 (not in OSM). W2-1 has label only.
+- Not in OSM: JCFS and 05 are approximate (official map); S1–S5 and E6–E11 placed from Kakao Map place points (2026-12-03), footprint sizes are estimates. W2-1 has label only.
 - Facade colours/windows are generic; only W13, W19, W7 have custom details. Needs on-site photos.
 - Western/northern gates and some bus stops were placed from map data without a field check.
 - Mobile layout and GPS not verified on a real phone.

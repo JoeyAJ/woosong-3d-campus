@@ -1,12 +1,15 @@
 # Development Plan
 
 Project: WOOSONG_3D_CAMPUS
-Status: V1_1_DELIVERED
+Status: V1_3_IN_REVIEW
 
 ## Done
 
 1. v1 (2026-11-16) — real-geometry scene, building cards, majors, floor guide, arrival route, Sol-i tour, seasons, night, GPS, bus tips, zh/ko/en. Frozen as the first version by Joey.
 2. v1.1 (2026-11-16) — W13 sign corrected from the official photo, night lighting fixed, facade styles checked against official photos, Sol-i view in tour and route.
+
+3. v1.2 (2026-11-16) — Sol-i clearance, west gate, W3 door, effects switch.
+4. v1.3 (2026-12-03) — terrain and Kakao-checked positions, Woosong-colour liquid-glass UI, phone layout, pixel-art Sol-i, WebP photos.
 
 ## Next (Joey decides order)
 
