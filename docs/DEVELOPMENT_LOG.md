@@ -123,3 +123,12 @@ Joey's feedback on v1.8 (iPad screenshot): the route line and Sol-i went straigh
   - From Daejeon Complex Terminal: bus 102; taxi (about 3 km, around 10 min depending on traffic); bus + Line 1 via Daejeon Station (about 40 min, Rome2Rio); walk (about 3 km, around 35 min, Rome2Rio).
   - Bus numbers and the get-off stop are marked "to be checked by Admissions".
 - Tests: Playwright (SwiftShader): both routes' cards, route-line check against building outlines and the stone. No page errors.
+
+Joey's second round on v1.9 (holidays):
+
+- Removed Samiljeol (삼일절), Liberation Day (광복절) and the cherry-blossom season from the holiday list. The list is now: Auto, New Year, Seollal, Chuseok, Hangeul Day, Halloween, Christmas, Year-end, None.
+- Removed the floating holiday badge at the top of the view (`#festTag` stays hidden).
+- Christmas: Santa on a sleigh with two reindeer flies a slow circle over each campus (canvas-drawn sprite, faces its direction of travel, sparkle trail).
+- Halloween: up to 120 pumpkins scattered on open campus ground (`pumpField`, instanced, kept off buildings and paths with `clearAt`).
+- Fireworks: about twice as many (buffer 3200 particles, 180 per burst, shorter interval, 40% double bursts).
+- Tests: screenshots of Christmas at night, Halloween, New Year and the holiday menu. No page errors.
