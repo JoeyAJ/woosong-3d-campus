@@ -1,8 +1,8 @@
 # Woosong University 3D Campus Preview｜又松大學 3D 校園預覽｜우송대학교 3D 캠퍼스 미리보기
 
-**Version 1.2 (2026-11-16)** · Live: https://joeyaj.github.io/woosong-3d-campus/
+**Version 1.3 (2026-12-03)** · Live: https://joeyaj.github.io/woosong-3d-campus/
 
-A single-file Three.js web page for prospective and new international students. It shows the West and East Campuses of Woosong University in 3D, built on real OpenStreetMap building footprints with the official floor counts.
+A Three.js web page (one HTML file plus photos) for prospective and new international students. It shows the West and East Campuses of Woosong University in 3D, built on real OpenStreetMap building footprints with the official floor counts, on terrain from satellite elevation data.
 
 ## What it does
 - 3D campus (West + East) with building labels, filters, search by building / major / amenity
@@ -13,7 +13,7 @@ A single-file Three.js web page for prospective and new international students. 
 - Share link, QR code and iframe embed code; "My location" (GPS, HTTPS only)
 
 ## Run / host
-No build step. Open `index.html`, or host the file on any HTTPS site. It loads Three.js r0.170 from jsDelivr.
+No build step. Serve the folder (index.html, photos/, brand/) from any HTTPS site. It loads Three.js r0.170 from jsDelivr.
 Embed: `<iframe src="https://joeyaj.github.io/woosong-3d-campus/" width="100%" height="720" style="border:0" allow="geolocation; fullscreen"></iframe>`
 
 ## Docs
@@ -22,4 +22,4 @@ Embed: `<iframe src="https://joeyaj.github.io/woosong-3d-campus/" width="100%" h
 - [HANDOFF.md](HANDOFF.md) – state, data map, how to update, known gaps
 
 ## Attribution
-Map geometry © OpenStreetMap contributors, ODbL (https://www.openstreetmap.org/copyright). Photos, logo, floor guide, major and bus-line information come from the Woosong University website and remain the property of the university. This is an unofficial preview prepared by a staff member of the International Exchange Office, China Team, and is not an official university service. No license is granted for reuse of the code, photos or logo without permission.
+Map geometry © OpenStreetMap contributors, ODbL (https://www.openstreetmap.org/copyright). Terrain: Copernicus DEM GLO-90 via Open-Meteo (© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA). Photos, logo, floor guide, major and bus-line information come from the Woosong University website and remain the property of the university. This is an unofficial preview prepared by a staff member of the International Exchange Office, China Team, and is not an official university service. No license is granted for reuse of the code, photos or logo without permission.
