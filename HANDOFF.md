@@ -2,7 +2,7 @@
 
 Project: WOOSONG_3D_CAMPUS
 Task: v1.9 — routes avoid the name stone, arrival options (bus, metro, taxi, walk), holiday clean-up
-Status: PR_OPEN_PENDING_OWNER_APPROVAL
+Status: LIVE_PENDING_OWNER_ACCEPTANCE
 PreparedAt: 2026-12-03T15:45:00+09:00
 Last Developer: Claude (claude.ai session)
 Executed by: Claude
@@ -11,7 +11,7 @@ Baseline: main
 
 ## Current stage
 
-v1.9 is on branch `claude/project-thread-a4ihgm` (PR #9), waiting for Joey's approval to merge. See docs/DEVELOPMENT_LOG.md v1.9. New code: stone footprint in `BPOLYS` with `buildNav()` rerun, `walkAB`, route step `opts` and `.ways`, `pumpField` and `santa` in `festBuild`/`festStep`. Removed holidays: samil, cherry, liberation. Bus numbers and stop names in the route cards need the admissions team's check.
+v1.9 is live on the public URL (PR #9 merged to `main` on 2026-12-03 at Joey's request), waiting for Joey's acceptance. See docs/DEVELOPMENT_LOG.md v1.9. New code: stone footprint in `BPOLYS` with `buildNav()` rerun, `walkAB`, route step `opts` and `.ways`, `pumpField` and `santa` in `festBuild`/`festStep`. Removed holidays: samil, cherry, liberation. Bus numbers and stop names in the route cards need the admissions team's check.
 
 v1.8 is live on the public URL (PR #8 merged to `main` on 2026-12-03 at Joey's request). See docs/DEVELOPMENT_LOG.md v1.8. New code: `FTINT`, `glyphTex`, `batTex`, `startRoute(k)`, `routeTerminal()`, `buildRouteMesh()`. The terminal route's bus 102 and stop name need the admissions team's check.
 
