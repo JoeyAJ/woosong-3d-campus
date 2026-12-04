@@ -227,6 +227,19 @@ html:lang(zh) .joey-credit [lang="zh-CN"],html:lang(ko) .joey-credit [lang="ko"]
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style id="joey-lab-footer-style">
+.jl-foot{box-sizing:border-box;width:100%;max-width:1120px;margin:40px auto 0;padding:18px 20px 22px;border-top:1px solid rgba(128,128,160,.28);display:flex;flex-direction:row;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;font:13px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Apple SD Gothic Neo","Noto Sans TC","Noto Sans KR",sans-serif;color:inherit;opacity:.92;text-align:left}
+.jl-foot b{font-weight:700}.jl-foot .jl-mut{opacity:.72}
+.jl-foot a{color:inherit}.jl-foot .jl-dev{line-height:1.9;text-align:right}
+.jl-foot .jl-mark{display:inline-flex;align-items:center;gap:8px;vertical-align:middle;text-decoration:none;color:inherit;margin:2px 0 4px}
+.jl-foot .jl-mark svg{height:24px;width:39px;display:block;flex:none;transition:transform .2s}
+.jl-foot .jl-mark span{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+.jl-foot .jl-mark strong{font-size:15px;letter-spacing:.12em;font-weight:700}
+.jl-foot .jl-mark small{font-size:10.5px;letter-spacing:.04em;margin-top:2px;opacity:.7;font-weight:500}
+.jl-foot .jl-mark:hover svg{transform:scale(1.08)}.jl-foot .jl-mark:hover strong{color:#6950e8}
+@media(max-width:600px){.jl-foot{flex-direction:column;align-items:flex-start}.jl-foot .jl-dev{text-align:left}}
+@media print{.jl-foot{display:none!important}}
+</style>
 </head>
 <body>
 <header>
@@ -263,9 +276,9 @@ html:lang(zh) .joey-credit [lang="zh-CN"],html:lang(ko) .joey-credit [lang="ko"]
     <p class="note" data-i="note"></p>
   </aside>
 </main>
-<footer class="joey-credit">
-  <span lang="zh-CN">网页设计与制作：</span><span lang="ko">웹 디자인·제작:</span><span lang="en">Website design &amp; production:</span>
-  <a href="https://joeylab.vercel.app/" target="_blank" rel="noopener">© 2026 Joey · Personal AI Lab</a>
+<footer class="joey-credit jl-foot">
+  <div><b>Woosong 3D Campus</b><br>© 2026 <a href="https://joeylab.vercel.app/" target="_blank" rel="noopener">Joey Personal AI Lab</a></div>
+  <div class="jl-dev"><span lang="zh-CN">网页设计与制作</span><span lang="ko">웹 디자인·제작</span><span lang="en">Website design &amp; production</span> <a class="jl-mark" href="https://joeylab.vercel.app/" target="_blank" rel="noopener" aria-label="Joey Personal AI Lab"><svg viewBox="0 0 1270 780" fill="none" aria-hidden="true"><defs><linearGradient id="jlEye" x1="40" y1="650" x2="1150" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#36A9FF"/><stop offset=".48" stop-color="#6950E8"/><stop offset="1" stop-color="#B660F4"/></linearGradient></defs><g stroke="url(#jlEye)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"><path d="M280 390C205 294 169 255 116 255C-14 255-14 525 116 525C225 525 366 243 555 119C786-34 1055 76 1217 390C1048 692 796 811 557 659C446 587 359 485 280 390Z"/><path d="M358 485C514 319 620 218 751 216C880 214 990 302 1065 368"/><circle cx="752" cy="398" r="91"/><path d="M335 319L246 216M394 274L400 159M316 538L248 607" stroke-width="16"/></g><g fill="url(#jlEye)"><circle cx="246" cy="216" r="27"/><circle cx="400" cy="159" r="24"/><circle cx="248" cy="607" r="27"/></g></svg><span><strong>Joey</strong><small>Personal AI Lab</small></span></a><br><a href="mailto:joeyaj11@gmail.com">joeyaj11@gmail.com</a> · <a href="https://discord.gg/4DEk4fCZQ9" target="_blank" rel="noopener">Discord</a></div>
 </footer>
 <div class="modal" id="mRoom" role="dialog" aria-modal="true" aria-labelledby="roomT"><div class="sheet">
   <button class="close" data-close aria-label="Close">×</button>
