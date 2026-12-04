@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WSU-3D 載入測試</title>
+<!--
+  用法：把這個資料夾（web/）和 dist/ 放在同一個靜態伺服器下，打開
+    demo.html?b=W13&base=../dist/W13/
+  畫面左上會顯示載入時間、下載量和 fps，照著填到 MC 登記欄位。
+  手機量測：用中階手機、4G（或 Chrome DevTools 的 Fast 4G 節流），清快取後重新整理，量 3 次取中位數。
+-->
+<style>
+  :root { color-scheme: light dark; --bg: #dfe6ee; --fg: #111; --panel: rgba(255,255,255,.85); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #eee; --panel: rgba(20,24,30,.85); } }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 14px/1.4 system-ui, sans-serif; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  #hud { position: fixed; top: max(8px, env(safe-area-inset-top)); left: 8px; right: 8px; max-width: 360px;
+         background: var(--panel); border-radius: 10px; padding: 10px 12px; font-variant-numeric: tabular-nums; }
+  #hud pre { margin: 6px 0 0; white-space: pre-wrap; font: 12px/1.45 ui-monospace, monospace; }
+  button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid #8884; background: transparent; color: inherit; min-height: 36px; }
+  button[aria-pressed="true"] { background: #2f6fde; color: #fff; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="hud">
+  <button id="day" aria-pressed="true">日景</button>
+  <button id="night" aria-pressed="false">夜景</button>
+  <pre id="out">載入中…</pre>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createLoaders, loadBuilding, isMobileTier } from './wsu-loader.js';
+
+const q = new URLSearchParams(location.search);
+const id = q.get('b') || 'W13';
+const baseUrl = q.get('base') || `../dist/${id}/`;
+const out = document.getElementById('out');
+
+const renderer = new THREE.WebGLRenderer({ antialias: !isMobileTier() });
+renderer.setPixelRatio(Math.min(devicePixelRatio, isMobileTier() ? 1.5 : 2)); // 手機限制解析度保 fps
+renderer.setSize(innerWidth, innerHeight);
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const sky = { day: new THREE.Color('#bcd3ee'), night: new THREE.Color('#0b1020') };
+scene.background = sky.day;
+const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.5, 2000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+
+const loaders = createLoaders(renderer);
+let b;
+try {
+  b = await loadBuilding(id, { baseUrl, loaders, mode: 'day' });
+} catch (e) {
+  out.textContent = `載入失敗：${e.message}`;
+  throw e;
+}
+scene.add(b.visual);
+
+// 鏡頭對準建築
+const box = new THREE.Box3().setFromObject(b.visual);
+const c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length();
+controls.target.copy(c);
+camera.position.copy(c).add(new THREE.Vector3(0.7, 0.5, 1.0).multiplyScalar(r));
+controls.update();
+
+let fps = 0, frames = 0, last = performance.now();
+const info = () => {
+  const s = b.stats, g = renderer.info;
+  out.textContent =
+    `樓號 ${s.id}　模式 ${b.mode}　lightmap ${s.lightmapSize}px\n` +
+    `首次載入 ${s.loadMs} ms　下載 ${(s.transferBytes / 1024).toFixed(1)} KB（${s.files} 檔）\n` +
+    `fps ${fps.toFixed(0)}　draw calls ${g.render.calls}　三角面 ${g.render.triangles}\n` +
+    `碰撞 mesh ${b.colliderMeshes.length}　裝置 ${isMobileTier() ? '手機' : '桌機'}`;
+};
+window.__wsu = b; // 方便在 console 檢查
+window.__view = { camera, controls, THREE }; // 自動截圖腳本用（pipeline/test/shoot.mjs）
+
+for (const m of ['day', 'night']) {
+  document.getElementById(m).onclick = async () => {
+    await b.setMode(m);
+    scene.background = sky[m];
+    for (const x of ['day', 'night']) document.getElementById(x).setAttribute('aria-pressed', String(x === m));
+  };
+}
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+renderer.setAnimationLoop((t) => {
+  controls.update();
+  renderer.render(scene, camera);
+  frames++;
+  if (t - last > 1000) { fps = frames * 1000 / (t - last); frames = 0; last = t; info(); }
+});
+</script>
+</body>
+</html>

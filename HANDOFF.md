@@ -11,6 +11,8 @@ Baseline: main
 
 ## Current stage
 
+v1.1-W13-01 (2026-12-04, branch `w13-pipeline-test`, not live): first building built with the Blender → three.js pipeline (`pipeline/`, `models/`, output in `assets/3d/W13/`). `index.html` is unchanged; the GLBs get wired in when every building moves to the standard (step 3). Registration record: docs/W13_v1.1-W13-01.md.
+
 v1.11 is live on the public URL (PR #11 merged to `main` on 2026-12-03 at Joey's request), waiting for Joey's acceptance. See docs/DEVELOPMENT_LOG.md v1.11. New code: `surprise`, `festHint`, `propSet`, `nearestProp`, `#surp`, `#fhint`; Halloween and Christmas dates in `FESTS`.
 
 v1.10 is live on the public URL (PR #10 merged to `main` on 2026-12-03 at Joey's request), waiting for Joey's acceptance. See docs/DEVELOPMENT_LOG.md v1.10. New code: `FLINES`, `tapSet`, `festTap`, `festPop`, `pumpMats`, `giftGeo`; fireworks and the sleigh are placed relative to the camera.
