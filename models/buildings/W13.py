@@ -6,8 +6,9 @@
 - 屋頂招牌：對照 Wikimedia Commons「Woosong University West Campus 20190608 A02 / A03」
   （YOUNGJIN KO, CC BY-SA 3.0，2019-06-08 拍攝）：
     * 不是 v1 的正方體，而是扁長的箱子：寬面約為高的 2.9 倍，窄面約略方形。
-    * 寬面白底彩色校徽：綠色圓環、藍色「^」（沒有橫槓）、粉紅色「ㄷ」形（v1 是深紅，照片是粉紅）。
-    * 窄面深藍底白色校徽。
+    * 寬面白底彩色校徽、窄面深藍底白色校徽。
+- 校徽圖形：嚴格使用官方校徽（models/data/woosong_mark.png，조이 2026-12-04 提供的官方 logo 裁掉下方英文字），
+  形狀、比例、顏色都直接取自這張圖，不另外手畫；照片上看起來偏粉紅是褪色或光線，以官方圖為準。
     * 寬面朝東北／西南、窄面朝西北／東南（兩張照片與官網小圖的視角推得的，方向待現場確認）。
     * 尺寸（15 × 6 × 5.2 m）是照片比例估的，不是實測。
 - 正面玻璃帶與白色面板：沿用 v1 依官網照片做的配置。白色面板在照片上是會更換的布條，這裡只做白底。
@@ -15,6 +16,7 @@
 """
 
 import math
+import os
 
 import numpy as np
 
@@ -35,7 +37,7 @@ COL = {
     "glass_top": "#55687a", "glass_bot": "#2b3846", "roof": "#8e9091", "cap": "#22262d",
     "glaze": "#27384d", "panel": "#f4f5f3", "panel_band": "#2e9e4f",
     "sign_white": "#f4f4f0", "sign_navy": "#3f4a8f",
-    "logo_o": "#2e9b6b", "logo_a": "#2c5fbe", "logo_c": "#ef9fb4", "lit": "#ffd9a0",
+    "lit": "#ffd9a0",
 }
 
 
@@ -83,68 +85,70 @@ def facade_textures():
     return np.concatenate([np.clip(img, 0, 1), a], -1), np.concatenate([emi, a], -1)
 
 
+
+
+MARK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "woosong_mark.png")
+MARK_FILL = 0.86          # 校徽寬度佔招牌面寬的比例（等比縮放，不變形）
+
+
+def _load_mark():
+    """官方校徽（RGBA，第 0 列在上）。用 bpy 讀，不另外依賴 PIL。"""
+    import bpy
+    img = bpy.data.images.load(MARK, check_existing=True)
+    img.colorspace_settings.name = "sRGB"
+    w, h = img.size
+    px = np.empty(w * h * 4, np.float32)
+    img.pixels.foreach_get(px)
+    bpy.data.images.remove(img)
+    return px.reshape(h, w, 4)[::-1]
+
+
+def _resample(src, w, h):
+    """雙線性縮放到 w × h（numpy，固定結果）。"""
+    sh, sw = src.shape[:2]
+    ys = (np.arange(h) + 0.5) * sh / h - 0.5
+    xs = (np.arange(w) + 0.5) * sw / w - 0.5
+    y0 = np.clip(np.floor(ys).astype(int), 0, sh - 1); y1 = np.clip(y0 + 1, 0, sh - 1)
+    x0 = np.clip(np.floor(xs).astype(int), 0, sw - 1); x1 = np.clip(x0 + 1, 0, sw - 1)
+    fy = np.clip(ys - y0, 0, 1)[:, None, None]; fx = np.clip(xs - x0, 0, 1)[None, :, None]
+    pre = src.copy(); pre[..., :3] *= pre[..., 3:4]          # 預乘 alpha，邊緣才不會發黑
+    top = pre[y0][:, x0] * (1 - fx) + pre[y0][:, x1] * fx
+    bot = pre[y1][:, x0] * (1 - fx) + pre[y1][:, x1] * fx
+    return top * (1 - fy) + bot * fy
+
+
+def _face(w, h, bg, mark, mono=None):
+    """一面招牌：底色 + 置中等比縮放的官方校徽。mono：單色（窄面用白色）。"""
+    img = np.empty((h, w, 3), np.float32)
+    img[:] = bg
+    mw = round(w * MARK_FILL)
+    mh = round(mw * mark.shape[0] / mark.shape[1])
+    if mh > h * 0.8:                                          # 高度不夠時改用高度決定
+        mh = round(h * 0.8); mw = round(mh * mark.shape[1] / mark.shape[0])
+    m = _resample(mark, mw, mh)
+    a = m[..., 3:4]
+    fg = np.ones_like(m[..., :3]) * mono * a if mono is not None else m[..., :3]
+    y, x = (h - mh) // 2, (w - mw) // 2
+    img[y:y + mh, x:x + mw] = img[y:y + mh, x:x + mw] * (1 - a) + fg
+    return img
+
+
 # 招牌 atlas 區域（像素，左上原點）：寬面、窄面、頂蓋
 WIDE = (0, 0, 1024, round(1024 * SIGN_H / SIGN_W))                       # 1024 × 355
 NARROW = (0, 400, round(355 * SIGN_D / SIGN_H), 400 + 355)               # 410 × 355
 CAP = (600, 400, 700, 500)
 
 
-def _cover(d, half, aa=1.0):
-    return np.clip(half + aa / 2 - d, 0, aa) / aa
-
-
-def _seg(px, py, a, b, ext=0.0):
-    """到線段的距離，平頭（照片上的筆畫端點是切平的）。ext：兩端延長的距離，用來補轉角。"""
-    ax, ay = a; bx, by = b
-    dx, dy = bx - ax, by - ay
-    L = math.hypot(dx, dy)
-    t = ((px - ax) * dx + (py - ay) * dy) / (L * L)
-    d = np.abs((px - ax) * dy - (py - ay) * dx) / L
-    e = ext / L
-    return np.where((t >= -e) & (t <= 1 + e), d, 1e9)
-
-
-def _logo(w, h, bg, fg_o, fg_a, fg_c, narrow):
-    """畫一面校徽：綠圓環、藍 ^（無橫槓）、粉紅 ㄷ。
-    版面以寬面（寬:高 = 15:5.2）為準；窄面用同一個版面水平壓縮，跟照片上窄面的字一樣是擠的。"""
-    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32) + 0.5
-    wv = h * SIGN_W / SIGN_H                      # 虛擬版面寬
-    xx = xx * (wv / w)
-    img = np.empty((h, w, 3), np.float32)
-    img[:] = bg
-    s = 0.13 * h                                  # 筆畫粗
-    aa = max(1.0, wv / w)                         # 壓縮後的反鋸齒寬度
-    paint = []
-    # O：圓環
-    d = np.abs(np.hypot(xx - 0.20 * wv, yy - 0.52 * h) - 0.30 * h)
-    paint.append((d, fg_o))
-    # ^：兩筆斜線，在頂點延長一點補成尖角
-    apex = (0.50 * wv, 0.14 * h)
-    d = np.minimum(_seg(xx, yy, apex, (0.50 * wv - 0.40 * h, 0.90 * h), s * 0.35),
-                   _seg(xx, yy, apex, (0.50 * wv + 0.40 * h, 0.90 * h), s * 0.35))
-    d = np.where(yy < apex[1] - s * 0.45, 1e9, d)     # 尖角上方切平，不留延長線的毛邊
-    paint.append((d, fg_a))
-    # ㄷ：上、左、下三筆，直角
-    x0, x1, y0, y1 = 0.69 * wv, 0.69 * wv + 0.62 * h, 0.20 * h, 0.84 * h
-    d = np.minimum.reduce([_seg(xx, yy, (x0, y0), (x1, y0), s / 2), _seg(xx, yy, (x0, y0), (x0, y1), s / 2),
-                           _seg(xx, yy, (x0, y1), (x1, y1), s / 2)])
-    paint.append((d, fg_c))
-    for d, fg in paint:
-        m = _cover(d, s / 2, aa)[..., None]
-        img = img * (1 - m) + fg * m
-    return img
-
-
 def sign_texture():
     c = lambda k: WB.hex_rgb(COL[k])  # noqa: E731
+    mark = _load_mark()
     img = np.zeros((1024, 1024, 3), np.float32)
     img[:] = c("cap")
     x0, y0, x1, y1 = WIDE
-    img[y0:y1, x0:x1] = _logo(x1 - x0, y1 - y0, c("sign_white"), c("logo_o"), c("logo_a"), c("logo_c"), False)
+    img[y0:y1, x0:x1] = _face(x1 - x0, y1 - y0, c("sign_white"), mark)
     x0, y0, x1, y1 = NARROW
-    white = np.ones(3, np.float32) * 0.97
-    img[y0:y1, x0:x1] = _logo(x1 - x0, y1 - y0, c("sign_navy"), white, white, white, True)
-    return np.concatenate([img, np.ones((1024, 1024, 1), np.float32)], -1)
+    img[y0:y1, x0:x1] = _face(x1 - x0, y1 - y0, c("sign_navy"), mark, mono=np.float32(0.97))
+    return np.concatenate([np.clip(img, 0, 1), np.ones((1024, 1024, 1), np.float32)], -1)
 
 
 def uv_rect(r):
