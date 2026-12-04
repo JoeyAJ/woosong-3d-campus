@@ -1,6 +1,6 @@
 # Woosong University 3D Campus Preview｜又松大學 3D 校園預覽｜우송대학교 3D 캠퍼스 미리보기
 
-**Version 1.3 (2026-12-03)** · Live: https://joeyaj.github.io/woosong-3d-campus/
+**Version 1.12 (2026-12-04)** — West Campus buildings from the Blender pipeline (assets/3d/) · Live: https://joeyaj.github.io/woosong-3d-campus/
 
 A Three.js web page (one HTML file plus photos) for prospective and new international students. It shows the West and East Campuses of Woosong University in 3D, built on real OpenStreetMap building footprints with the official floor counts, on terrain from satellite elevation data.
 

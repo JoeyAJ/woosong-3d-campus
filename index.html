@@ -289,6 +289,8 @@ html:lang(zh) .joey-credit [lang="zh-CN"],html:lang(ko) .joey-credit [lang="ko"]
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 {
 /* ---------------- text ---------------- */
 const L={
@@ -1130,6 +1132,7 @@ function applyLook(init){const S=SEA[season],w=season=='winter',N=NS[season];loo
   roofs.forEach(r=>r.L.t.set(w?'#f6f8fa':r.col));
   treeTargets();Object.assign(TLT,{leaf:w?0:1,bare:w?1:season=='autumn'?.4:0,cap:w?1:0,litter:season=='autumn'?1:season=='spring'?.55:w?.9:0});dressPeople();CARS.forEach(c=>{if(c.userData.snow)c.userData.snow.visible=w});
   petals.tgt=fxOn&&(season=='spring'||festNow()=='cherry')?1:0;leaves.tgt=fxOn&&season=='autumn'?1:0;snowS.tgt=snowL.tgt=fxOn&&(w||festNow()=='christmas')?1:0;ffA.tgt=season=='summer'&&night?1:0;
+  glbLook();
   if(init){LERPS.forEach(o=>o.c.copy(o.t));Object.assign(TL,TLT);crownC.set(crownT);litC.set(litT);treePose();treeColorsStep(1);scene.fog.near=fogT[0];scene.fog.far=fogT[1];hemi.intensity=hemiT;sun.intensity=sunT;for(const s of[petals,leaves,snowS,snowL,ffA])s.amt=s.tgt;stage.style.background=L_bg.c.getStyle()}
   renderStatic();
 }
@@ -1556,7 +1559,48 @@ function loop(now){
   if(meDot.visible)place(meTag,meDot.position.x,meDot.position.y+3.5,meDot.position.z,w,h);
   requestAnimationFrame(loop);
 }
-applyLook(true);applyFilter();renderUI();requestAnimationFrame(loop);fromHash();
+/* ---------------- v1.12: West Campus buildings from the Blender pipeline (GLB + baked day/night lightmaps) ---------------- */
+// Files: assets/3d/<id>/ (<id>.glb with Draco + WebP, <id>.manifest.json, <id>_lm_{day,night}_{1024,2048}.webp), built by models/ and pipeline/.
+// Model space is campus metres (origin 36.3356N 127.4444E, x east, z south, ground at 0), so each model goes into its building's
+// group (already at the pad height b.base) with scale S. The light is baked: materials become MeshBasicMaterial with the lightmap,
+// so the live sun and sky light do not light them twice; they still cast live shadows. Window glow (emissive) follows v1's night fade.
+// A building whose files fail to load keeps its v1 model. Collision meshes are not loaded: routes still use the v1 nav grid.
+const GLB_IDS=['W13','W1','W2','W3','W4','W5','W6','W7','W8','W9','W10','W11','W12','W14','W15','W16','W17','W18','W19','03','04'];
+const GLB_BASE='assets/3d/',GLB_LM=LOW?1024:2048,GLB={done:[],failed:[],t0:0,stats:null};
+const dracoL=new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
+const gltfL=new GLTFLoader().setDRACOLoader(dracoL),texL=new THREE.TextureLoader();
+// GLB_AMB: a faint moonlight floor at night (the baked night lightmap leaves roofs pure black next to v1's blue-grey night)
+const GLB_AMB={value:new THREE.Color(0)};
+function bakedMat(src){const em=src.emissiveMap,ec=src.emissive?src.emissive.clone():new THREE.Color(0),glow=!!(em&&src.map);
+  const m=new THREE.MeshBasicMaterial({name:src.name,color:src.color.clone(),map:src.map,side:src.side});
+  m.emissiveIntensity=0;m.userData.eBase=src.emissiveIntensity||1;
+  const u={wAmb:GLB_AMB,eMap:{value:em},eCol:{value:ec},eK:{get value(){return m.emissiveIntensity*m.userData.eBase}}};
+  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,u);sh.fragmentShader=sh.fragmentShader.replace('void main() {','uniform vec3 wAmb;'+(glow?'uniform sampler2D eMap;uniform vec3 eCol;uniform float eK;':'')+'\nvoid main() {')
+    .replace('reflectedLight.indirectDiffuse *= diffuseColor.rgb;','reflectedLight.indirectDiffuse += wAmb;\n\treflectedLight.indirectDiffuse *= diffuseColor.rgb;')
+    .replace('vec3 outgoingLight = reflectedLight.indirectDiffuse;','vec3 outgoingLight = reflectedLight.indirectDiffuse'+(glow?' + eCol * eK * texture2D( eMap, vMapUv ).rgb':'')+';')};
+  m.customProgramCacheKey=()=>glow?'wsuGlow':'wsuBaked';
+  return m}
+const lmTex=url=>texL.loadAsync(url).then(t=>{t.channel=1;t.flipY=false;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t});
+async function glbLoad(id){const b=by[id];if(!b||!b.group)throw new Error('no building '+id);const base=GLB_BASE+id+'/';
+  const man=await (await fetch(base+id+'.manifest.json')).json(),mode=night?'night':'day';
+  const lmUrl=k=>{const s=man.lightmaps[k]&&(man.lightmaps[k].sizes[GLB_LM]||Object.values(man.lightmaps[k].sizes)[0]);return s?base+s.webp.file:null};
+  const [g,lm]=await Promise.all([gltfL.loadAsync(base+man.glb),lmUrl(mode)?lmTex(lmUrl(mode)):null]);
+  const root=g.scene,mats=new Map(),meshes=[];root.scale.setScalar(S);
+  root.traverse(o=>{if(!o.isMesh)return;o.material=[].concat(o.material).map(x=>{if(!mats.has(x))mats.set(x,bakedMat(x));return mats.get(x)});if(o.material.length==1)o.material=o.material[0];o.castShadow=true;o.receiveShadow=false;o.userData.b=b;meshes.push(o)});
+  // swap: hide the v1 meshes of this building, take them out of picking, add the new model
+  const old=new Set();b.group.children.forEach(c=>{c.visible=false;c.traverse(x=>old.add(x))});for(let i=pick.length-1;i>=0;i--)if(old.has(pick[i]))pick.splice(i,1);
+  for(let i=sides.length-1;i>=0;i--)if(sides[i].b==b)sides.splice(i,1);
+  b.group.add(root);meshes.forEach(o=>pick.push(o));mats.forEach(m=>sides.push({b,m,col:'#'+m.color.getHexString(),glb:1}));
+  b.glb={id,man,root,mats:[...mats.values()],lm:{[mode]:lm},lmUrl,mode:null};glbMode(b.glb,mode);return b.glb}
+function glbMode(G,mode){const lm=G.lm[mode];if(lm===undefined){G.lm[mode]=null;const u=G.lmUrl(mode);if(u)lmTex(u).then(t=>{G.lm[mode]=t;if((night?'night':'day')==mode)glbMode(G,mode)});return}
+  const k=(G.man.lightmaps[mode]?G.man.lightmaps[mode].intensity:1)*Math.PI;G.mats.forEach(m=>{if(m.lightMap!==lm){m.lightMap=lm;m.needsUpdate=true}m.lightMapIntensity=k});G.mode=mode}
+function glbLook(){const mode=night?'night':'day';GLB_AMB.value.set(night?NS[season].hemi:0).multiplyScalar(night?.16:0);GLB.done.forEach(G=>{if(G.mode!=mode)glbMode(G,mode)})}
+function glbStart(){GLB.t0=performance.now();
+  Promise.allSettled(GLB_IDS.map(id=>glbLoad(id).then(G=>{GLB.done.push(G);applyFilter()},e=>{GLB.failed.push(id);console.warn('[WSU] '+id+' GLB failed, keeping v1 model',e);throw e}))).then(()=>{
+    const res=performance.getEntriesByType('resource').filter(e=>/\/assets\/3d\/|draco_/.test(e.name));
+    GLB.stats={ms:Math.round(performance.now()-GLB.t0),netMs:res.length?Math.round(Math.max(...res.map(e=>e.responseEnd))-Math.min(...res.map(e=>e.startTime))):0,files:res.length,kb:+(res.reduce((s,e)=>s+(e.transferSize||e.encodedBodySize||0),0)/1024).toFixed(1),loaded:GLB.done.length,failed:GLB.failed.slice(),lightmap:GLB_LM};
+    window.__wsuGLB=GLB.stats;console.info('[WSU] GLB',GLB.stats)})}
+applyLook(true);applyFilter();renderUI();requestAnimationFrame(loop);fromHash();glbStart();
 setTimeout(()=>{if(!cur&&routeI<0&&!tourT){const k=festNow();say((k?t('g_'+k)+'<br>':'')+t('soliHi'),7500)}},900);setTimeout(festHint,2500);
 window.__ok=1;
 }
