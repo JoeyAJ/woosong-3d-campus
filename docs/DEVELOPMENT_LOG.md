@@ -155,3 +155,16 @@ Joey's second round on v1.9 (holidays):
 - Halloween: up to 120 pumpkins scattered on open campus ground (`pumpField`, instanced, kept off buildings and paths with `clearAt`).
 - Fireworks: about twice as many (buffer 3200 particles, 180 per burst, shorter interval, 40% double bursts).
 - Tests: screenshots of Christmas at night, Halloween, New Year and the holiday menu. No page errors.
+
+## v1.12 (2026-12-04) — West Campus on the new models
+
+Joey approved putting the new models live directly (2026-12-04, project thread). Registration: docs/WEB_v1.12.md.
+
+- **21 West Campus buildings now come from the Blender pipeline**: W1–W19 (W3 includes 청운2숙), 03, 04, loaded from `assets/3d/<id>/` (Draco GLB + WebP baked day/night lightmaps). The page first shows the v1 scene as before, then swaps each building when its files arrive; if a file fails, that building keeps its v1 model.
+- Placement: model space is campus metres (same origin as `GEO`), so each model goes into the building's group with scale `S` on the pad height `b.base`.
+- Light: materials become `MeshBasicMaterial` with the lightmap, so the live sun and sky do not light them twice; they still cast live shadows. Window glow uses the GLB emissive map and follows v1's night fade. A faint moonlight floor (`GLB_AMB`) keeps roofs from going pure black at night. Day/night swaps the lightmap; the other one loads only when first needed.
+- Phones and ≤4-core devices load the 1024 px lightmaps, others 2048 px. Collision meshes are not loaded; routes still use the v1 walking grid.
+- Picking, hover, filter dimming and labels work on the new models (`pick`, `sides`).
+- Not carried over from v1: snow on roofs in winter for these 21 buildings; the W7 colonnade, W19 courtyard and other details are whatever the GLBs contain.
+- Code: `GLB_IDS`, `bakedMat`, `glbLoad`, `glbMode`, `glbLook`, `glbStart`; stats in `window.__wsuGLB` and the console.
+- Tests (Playwright, SwiftShader): desktop 1280×800 and Pixel 7 emulation, day and night, W13 and W7 close-ups against v1; all 21 loaded, no page errors. Real-phone fps not measured.
