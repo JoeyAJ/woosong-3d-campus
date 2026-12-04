@@ -1,0 +1,13 @@
+{
+  "name": "wsu-3d-pipeline-tools",
+  "private": true,
+  "type": "module",
+  "description": "WSU-3D：GLB 壓縮與 lightmap 處理。版本全部鎖死，升級時要登記到 MC。",
+  "scripts": {
+    "compress": "bash compress.sh"
+  },
+  "dependencies": {
+    "@gltf-transform/cli": "4.5.1",
+    "sharp": "0.35.6"
+  }
+}

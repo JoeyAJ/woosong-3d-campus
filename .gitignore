@@ -1,0 +1,3 @@
+models/build/
+pipeline/tools/node_modules/
+__pycache__/
