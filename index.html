@@ -928,7 +928,7 @@ const soliLight=new THREE.PointLight(0xffe2a8,0,20,1.5);soliLight.position.y=3.2
 scene.add(soli);
 const soliS={path:[],hop:0,face:0,speed:22,v:0,ph:0,mk:0,sc:.75};
 const RM0=matchMedia('(prefers-reduced-motion: reduce)').matches;let followHold=false,camA=0;const guided=()=>!!tourT||routeI>=0,followOn=()=>guided()&&!followHold&&!RM0,_fp=new THREE.Vector3(),_ft=new THREE.Vector3();
-let OBS=null;function camFree(x,y,z){if(!OBS){OBS=[];const ad=(p,top)=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const [px,pz] of p){a=Math.min(a,px);b=Math.max(b,px);c=Math.min(c,pz);d=Math.max(d,pz)}OBS.push({p,top,a:a-.6,b:b+.6,c:c-.6,d:d+.6})};B.forEach(b=>{if(b.poly)ad(b.poly,b.base+b.h)});if(OSMB.W3b)ad(OSMB.W3b,6*FH+1);CTX.forEach(c=>ad(c.p,(c.base||0)+(c.h||3)+.4))}
+let OBS=null;function camFree(x,y,z){if(!OBS){OBS=[];const ad=(p,top)=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const [px,pz] of p){a=Math.min(a,px);b=Math.max(b,px);c=Math.min(c,pz);d=Math.max(d,pz)}OBS.push({p,top,a:a-.6,b:b+.6,c:c-.6,d:d+.6})};B.forEach(b=>{if(b.poly)ad(b.camPoly||b.poly,b.base+b.h)});if(OSMB.W3b)ad(OSMB.W3b,6*FH+1);CTX.forEach(c=>ad(c.p,(c.base||0)+(c.h||3)+.4))}
   for(const o of OBS){if(x<o.a||x>o.b||z<o.c||z>o.d||y>o.top+.5)continue;if(inPoly(x,z,o.p))return false;for(let i=0,j=o.p.length-1;i<o.p.length;j=i++)if(segD(x,z,...o.p[j],...o.p[i])<.6)return false}
   if(y<4.2)for(const t of TREES){const dx=t.x-x,dz=t.z-z;if(dx*dx+dz*dz<2.6)return false}return true}
 function followStart(){followHold=false;if(!guided())camA=Math.atan2(soli.position.x-camera.position.x,soli.position.z-camera.position.z)}
@@ -1591,7 +1591,16 @@ async function glbLoad(id){const b=by[id];if(!b||!b.group)throw new Error('no bu
   const old=new Set();b.group.children.forEach(c=>{c.visible=false;c.traverse(x=>old.add(x))});for(let i=pick.length-1;i>=0;i--)if(old.has(pick[i]))pick.splice(i,1);
   for(let i=sides.length-1;i>=0;i--)if(sides[i].b==b)sides.splice(i,1);
   b.group.add(root);meshes.forEach(o=>pick.push(o));mats.forEach(m=>sides.push({b,m,col:'#'+m.color.getHexString(),glb:1}));
+  glbFit(b,root);
   b.glb={id,man,root,mats:[...mats.values()],lm:{[mode]:lm},lmUrl,mode:null};glbMode(b.glb,mode);return b.glb}
+// Sol-i camera: obstacles follow the new model. Top = model top; where parts stand out of the OSM footprint (W7 colonnade,
+// W13 core) the obstacle becomes the convex hull of the model's plan. OBS is rebuilt on the next camera check.
+function glbFit(b,root){root.updateMatrixWorld(true);const box=new THREE.Box3().setFromObject(root),v=new THREE.Vector3(),pts=[];let far=0;
+  root.traverse(o=>{if(!o.isMesh)return;const P=o.geometry.attributes.position;for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld);pts.push([v.x,v.z]);if(!inPoly(v.x,v.z,b.poly))far=Math.max(far,polyD(v.x,v.z,b.poly))}});
+  if(b.id!='W3'&&far>.3&&pts.length>2){pts.sort((p,q)=>p[0]-q[0]||p[1]-q[1]);const cr=(o,a,c)=>(a[0]-o[0])*(c[1]-o[1])-(a[1]-o[1])*(c[0]-o[0]),lo=[],up=[];
+    for(const q of pts){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}for(let i=pts.length-1;i>=0;i--){const q=pts[i];while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}
+    b.camPoly=lo.slice(0,-1).concat(up.slice(0,-1))}
+  b.h=box.max.y-b.base;OBS=null}
 function glbMode(G,mode){const lm=G.lm[mode];if(lm===undefined){G.lm[mode]=null;const u=G.lmUrl(mode);if(u)lmTex(u).then(t=>{G.lm[mode]=t;if((night?'night':'day')==mode)glbMode(G,mode)});return}
   const k=(G.man.lightmaps[mode]?G.man.lightmaps[mode].intensity:1)*Math.PI;G.mats.forEach(m=>{if(m.lightMap!==lm){m.lightMap=lm;m.needsUpdate=true}m.lightMapIntensity=k});G.mode=mode}
 function glbLook(){const mode=night?'night':'day';GLB_AMB.value.set(night?NS[season].hemi:0).multiplyScalar(night?.16:0);GLB.done.forEach(G=>{if(G.mode!=mode)glbMode(G,mode)})}
