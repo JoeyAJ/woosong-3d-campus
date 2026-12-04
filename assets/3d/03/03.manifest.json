@@ -1,0 +1,73 @@
+{
+  "building": "03",
+  "glb": "03.glb",
+  "collision": "03_collision.glb",
+  "lightmaps": {
+    "day": {
+      "intensity": 1.852155,
+      "sizes": {
+        "1024": {
+          "webp": {
+            "file": "03_lm_day_1024.webp",
+            "bytes": 13286
+          }
+        },
+        "2048": {
+          "webp": {
+            "file": "03_lm_day_2048.webp",
+            "bytes": 46862
+          }
+        }
+      }
+    },
+    "night": {
+      "intensity": 1.135206,
+      "sizes": {
+        "1024": {
+          "webp": {
+            "file": "03_lm_night_1024.webp",
+            "bytes": 30796
+          }
+        },
+        "2048": {
+          "webp": {
+            "file": "03_lm_night_2048.webp",
+            "bytes": 299072
+          }
+        }
+      }
+    }
+  },
+  "lightMapIntensityNote": "lightMapIntensity = intensity * PI",
+  "stats": {
+    "visual": {
+      "bytes": 21512,
+      "imageBytes": 15152,
+      "images": 2,
+      "tris": 63,
+      "meshes": 3,
+      "materials": 4,
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "hasUV1": true
+    },
+    "collision": {
+      "bytes": 888,
+      "imageBytes": 0,
+      "images": 0,
+      "tris": 13,
+      "meshes": 1,
+      "materials": 0,
+      "extensions": [
+        "KHR_draco_mesh_compression"
+      ],
+      "hasUV1": false
+    },
+    "mobileLightmapBytes": 44082,
+    "mobileTextureBytes": 59234,
+    "mobileFirstLoadBytes": 66482,
+    "textureFormat": "webp"
+  }
+}

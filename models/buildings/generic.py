@@ -287,7 +287,7 @@ def build(bid, geo, cols, tex_dir):
                        [(0, k / seg), (0, (k + 1) / seg), (1, (k + 1) / seg), (1, k / seg)], 1)
         for sgn in (1, -1):                                    # 兩端山牆
             pts = [P(sgn * hw, v, z) for v, z in prof]
-            if sgn < 0:
+            if sgn > 0:                                       # 外法線朝外（+u 端要反轉）
                 pts = pts[::-1]
             extra.quad(pts, [(0, 0)] * len(pts), 1)
         col.walls([(P(hw, -hd, 0)[:2]), P(hw, hd, 0)[:2], P(-hw, hd, 0)[:2], P(-hw, -hd, 0)[:2]], H + 0.4, H + 0.4 + rise)
