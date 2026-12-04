@@ -21,10 +21,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "buildings"))
 import wsu_build as WB  # noqa: E402
+import generic  # noqa: E402
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 out = os.path.abspath(argv[0] if argv else os.path.join(HERE, "build", "campus.blend"))
 detailed = argv[1:] or ["W13"]
+if detailed == ["WEST"]:                            # 西校區全部：W13 + generic.ORDER
+    detailed = ["W13"] + generic.ORDER
 CONTEXT_RADIUS = 110.0      # 公尺：這個範圍內的其他樓做成方塊
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -40,7 +43,10 @@ centers = []
 for bid in detailed:
     root = WB.coll(bid)
     vis, col = WB.coll(f"{bid}_visual", root), WB.coll(f"{bid}_collision", root)
-    mod = importlib.import_module(bid)
+    if os.path.exists(os.path.join(HERE, "buildings", f"{bid}.py")):
+        mod = importlib.import_module(bid)          # 有專屬腳本的樓（W13）
+    else:
+        mod = generic.Module(bid)                   # 其他樓：共用腳本 + SPECS
     info[bid] = mod.build(geo, (vis, col), tex_dir)
     fp = info[bid]["footprint"]
     centers.append((sum(p[0] for p in fp) / len(fp), sum(p[1] for p in fp) / len(fp)))
@@ -48,7 +54,7 @@ for bid in detailed:
 # ---- 鄰棟（CONTEXT，不匯出）
 m_ctx = WB.principled("CTX_building", "#d9d6cf", roughness=0.9)
 for b in geo["buildings"]:
-    if b["id"] in detailed or not b.get("floors"):
+    if b["id"] in detailed or not b.get("floors") or (b["id"] == "W3b" and "W3" in detailed):
         continue
     poly = WB.poly_ccw([WB.geo_to_bl(p) for p in b["poly"]])
     c = (sum(p[0] for p in poly) / len(poly), sum(p[1] for p in poly) / len(poly))
@@ -61,10 +67,11 @@ for b in geo["buildings"]:
     mb.build(f"CTX_{b['id']}", [m_ctx], ctx)
 
 # ---- 地面
-gx, gy = centers[0]
-g = WB.MeshBuilder()
 R = CONTEXT_RADIUS + 60
-g.cap([(gx - R, gy - R), (gx + R, gy - R), (gx + R, gy + R), (gx - R, gy + R)], -0.02)
+x0, x1 = min(c[0] for c in centers) - R, max(c[0] for c in centers) + R
+y0, y1 = min(c[1] for c in centers) - R, max(c[1] for c in centers) + R
+g = WB.MeshBuilder()
+g.cap([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], -0.02)
 g.build("CTX_ground", [WB.principled("CTX_ground", "#9a9c92", roughness=1.0)], ctx)
 
 # ---- 燈光與天空（全校共用）
