@@ -168,3 +168,12 @@ Joey approved putting the new models live directly (2026-12-04, project thread).
 - Not carried over from v1: snow on roofs in winter for these 21 buildings; the W7 colonnade, W19 courtyard and other details are whatever the GLBs contain.
 - Code: `GLB_IDS`, `bakedMat`, `glbLoad`, `glbMode`, `glbLook`, `glbStart`; stats in `window.__wsuGLB` and the console.
 - Tests (Playwright, SwiftShader): desktop 1280×800 and Pixel 7 emulation, day and night, W13 and W7 close-ups against v1; all 21 loaded, no page errors. Real-phone fps not measured.
+
+## v1.13 (2026-12-04) — Sol-i routes on the new models
+
+Joey chose to keep the two existing arrival routes (Daejeon Station, Daejeon Complex Terminal) and only fix clipping on the new models. No route text changed.
+
+- Checked both routes step by step on the new models (Pixel 7 emulation, with and without reduced motion): the walking line and Sol-i stay clear of the 21 new buildings, which use the same OSM footprints as v1.
+- Sol-i camera obstacles now follow the loaded model: building top = model top (most new models are 0.1–0.25 units taller than v1, W13 and W19 lower), and where the model stands out of the footprint (W7 colonnade 2.0 units, W13 core 0.35) the obstacle is the convex hull of the model's plan (`glbFit`, `b.camPoly`). Labels use the new height too.
+- Not changed: Sol-i's walking grid still uses footprints, so Sol-i may brush the W7 colonnade columns as in v1; the route camera (30 units up on phones) is above every building.
+- Tests: Playwright (SwiftShader), both routes, no page errors. Street-level motion not judged at real frame rate.

@@ -1,7 +1,7 @@
 # 又松大學 3D 校園預覽 — handoff
 
 Project: WOOSONG_3D_CAMPUS
-Task: v1.12 — West Campus buildings from the Blender pipeline
+Task: v1.13 — Sol-i routes on the new models
 Status: LIVE_PENDING_OWNER_ACCEPTANCE
 PreparedAt: 2026-12-03T15:45:00+09:00
 Last Developer: Claude (claude.ai session)
@@ -10,6 +10,8 @@ Actual Model: see DEVELOPMENT_LOG; v1.3 in a Claude Code project session
 Baseline: main
 
 ## Current stage
+
+v1.13 (2026-12-04) is live: Sol-i's camera obstacles follow the new models (`glbFit`, `b.camPoly`, model-top `b.h`); routes unchanged. See docs/DEVELOPMENT_LOG.md v1.13.
 
 v1.12 (2026-12-04) is live: the 21 West Campus buildings load from `assets/3d/` (GLB + baked lightmaps) and replace the v1 procedural models; failures fall back to v1. Joey approved going live directly; acceptance and real-phone fps pending. See docs/DEVELOPMENT_LOG.md v1.12 and docs/WEB_v1.12.md. New code: `GLB_IDS`, `bakedMat`, `glbLoad`, `glbMode`, `glbLook`, `glbStart`.
 
